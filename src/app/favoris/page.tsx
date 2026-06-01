@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ProductCatalogCard } from "@/components/products/ProductCatalogCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -9,6 +10,8 @@ import { getFavoriteIds } from "@/lib/favorites";
 import type { Produit } from "@/types/product";
 
 export default function FavorisPage() {
+  const t = useTranslations("pages.favorites");
+  const tCommon = useTranslations("common");
   const [favorites, setFavorites] = useState<Produit[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -25,18 +28,12 @@ export default function FavorisPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader
-        title="Mes favoris"
-        description="Une sélection de vos trésors du terroir marocain, sauvegardés pour leur authenticité."
-      />
+      <PageHeader title={t("title")} description={t("description")} />
 
       {loading ? (
-        <p className="text-center text-charcoal/60">Chargement…</p>
+        <p className="text-center text-charcoal/60">{tCommon("loading")}</p>
       ) : favorites.length === 0 ? (
-        <EmptyState
-          title="Aucun produit enregistré"
-          description="Parcourez le catalogue et ajoutez vos coups de cœur du terroir."
-        />
+        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
       ) : (
         <div className="space-y-5">
           {favorites.map((p) => (

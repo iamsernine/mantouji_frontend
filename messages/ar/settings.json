@@ -1,0 +1,79 @@
+{
+  "title": "الإعدادات",
+  "logout": "تسجيل الخروج",
+  "session": "الجلسة",
+  "sessionDescription": "سجّل الخروج من هذا الجهاز.",
+  "languageTitle": "اللغة",
+  "languageDescription": "اختر لغة عرض منتوجي.",
+  "profilePhoto": "صورة الملف الشخصي",
+  "contactName": "اسم المسؤول",
+  "name": "الاسم",
+  "fullName": "الاسم الكامل",
+  "loginEmail": "بريد تسجيل الدخول",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "deleteAccount": "حذف الحساب",
+  "hub": {
+    "titleClient": "الإعدادات",
+    "titleCoop": "حساب تسجيل الدخول",
+    "titleAdmin": "حساب المسؤول",
+    "descClient": "الحساب والأمان والخصوصية.",
+    "descCoop": "بيانات المسؤول — غير معروضة على الواجهة العامة. عدّل التعاونية من «تعاونيتي».",
+    "descAdmin": "بيانات الدخول إلى فضاء إدارة منتوجي."
+  },
+  "back": {
+    "default": "رجوع",
+    "account": "حسابي",
+    "coop": "تعاونيتي",
+    "admin": "الإدارة"
+  },
+  "avatar": {
+    "title": "صورة الملف الشخصي",
+    "description": "JPEG أو PNG أو WebP. بدون صورة، تظهر الأحرف الأولى.",
+    "uploading": "جارٍ الرفع…",
+    "modify": "تعديل",
+    "remove": "حذف"
+  },
+  "nameSection": {
+    "descCoop": "المسؤول عن الحساب — غير معروض على الواجهة العامة.",
+    "descAdmin": "الاسم المعروض على حساب المسؤول."
+  },
+  "emailSection": {
+    "descAdmin": "العنوان المستخدم للدخول إلى الإدارة.",
+    "descClient": "لا يمكن تعديل عنوانك هنا.",
+    "unverified": "البريد غير مؤكد",
+    "resend": "إعادة إرسال بريد التأكيد"
+  },
+  "passwordSection": {
+    "current": "كلمة المرور الحالية",
+    "new": "كلمة المرور الجديدة",
+    "confirm": "تأكيد كلمة المرور الجديدة",
+    "update": "تحديث كلمة المرور",
+    "updating": "جارٍ التحديث…"
+  },
+  "deleteSection": {
+    "description": "سيُعطّل حسابك. هذا الإجراء لا رجعة فيه.",
+    "confirmPlaceholder": "أكّد بكلمة مرورك",
+    "submit": "حذف حسابي",
+    "adminBlocked": "غير متاح للمسؤولين"
+  },
+  "errors": {
+    "session": "انتهت الجلسة. سجّل الدخول مجدداً.",
+    "load": "تعذّر تحميل الإعدادات.",
+    "format": "الصيغ المقبولة: JPEG أو PNG أو WebP.",
+    "upload": "تعذّر الرفع.",
+    "remove": "تعذّر الحذف.",
+    "passwordMismatch": "كلمتا المرور غير متطابقتين."
+  },
+  "toast": {
+    "photoUpdated": "تم تحديث الصورة",
+    "photoRemoved": "تم حذف الصورة",
+    "nameSaved": "تم حفظ الاسم",
+    "passwordChanged": "تم تغيير كلمة المرور",
+    "emailSent": "تم إرسال البريد",
+    "checkInbox": "تحقق من بريدك الوارد.",
+    "sendFailed": "فشل الإرسال",
+    "resendFailed": "تعذّر إعادة إرسال البريد."
+  },
+  "confirmDelete": "سيُعطّل حسابك نهائياً. هل تريد المتابعة؟"
+}

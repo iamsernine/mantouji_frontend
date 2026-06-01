@@ -1,13 +1,9 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 
 type Status = "approved" | "pending" | "rejected" | "reported";
-
-const labels: Record<Status, string> = {
-  approved: "Validé",
-  pending: "En attente",
-  rejected: "Refusé",
-  reported: "Signalé",
-};
 
 const variants: Record<Status, "olive" | "gold" | "default" | "outline"> = {
   approved: "olive",
@@ -17,5 +13,6 @@ const variants: Record<Status, "olive" | "gold" | "default" | "outline"> = {
 };
 
 export function StatusBadge({ status }: { status: Status }) {
-  return <Badge variant={variants[status]}>{labels[status]}</Badge>;
+  const t = useTranslations("onssa.statusBadge");
+  return <Badge variant={variants[status]}>{t(status)}</Badge>;
 }

@@ -2,12 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import {
-  Building2,
-  ClipboardList,
-  Users,
-  BarChart3,
-} from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Building2, ClipboardList, Users, BarChart3 } from "lucide-react";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { DashboardSection } from "@/components/dashboard/DashboardSection";
 import { StatusBadge } from "@/components/dashboard/StatusBadge";
@@ -25,6 +21,7 @@ import { approveCooperative, listAdminUsers, listPendingCooperatives } from "@/l
 import type { Cooperative } from "@/types/cooperative";
 
 export function AdminOverview() {
+  const t = useTranslations("admin");
   const [pendingCoops, setPendingCoops] = useState<Cooperative[]>([]);
   const [userTotal, setUserTotal] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -47,7 +44,7 @@ export function AdminOverview() {
   };
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, []);
 
   const handleApprove = async (id: string) => {
@@ -59,40 +56,41 @@ export function AdminOverview() {
     <div className="space-y-8">
       <div>
         <p className="text-sm font-medium uppercase tracking-widest text-burgundy">
-          Administration
+          {t("shell.eyebrow")}
         </p>
         <h1 className="font-serif text-2xl font-bold text-charcoal sm:text-3xl">
-          Tableau de bord Mantouji
+          {t("overview.dashboardTitle")}
         </h1>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <StatCard
-          title="Demandes coop."
+          title={t("overview.statsRequests")}
           value={loading ? "…" : pendingCoops.length}
           icon={ClipboardList}
         />
-        <StatCard title="Utilisateurs" value={loading ? "…" : userTotal} icon={Users} />
-        <StatCard title="Coopératives" value="—" icon={Building2} />
-        <StatCard title="Analytique" value="—" icon={BarChart3} />
+        <StatCard
+          title={t("overview.statsUsers")}
+          value={loading ? "…" : userTotal}
+          icon={Users}
+        />
+        <StatCard title={t("overview.statsCoops")} value="—" icon={Building2} />
+        <StatCard title={t("overview.statsAnalytics")} value="—" icon={BarChart3} />
       </div>
 
-      <DashboardSection
-        title="Coopératives en attente"
-        description="Validez les nouvelles inscriptions coopératives."
-      >
+      <DashboardSection title={t("overview.pendingTitle")} description={t("overview.pendingDesc")}>
         {pendingCoops.length === 0 ? (
-          <p className="text-sm text-charcoal/60">Aucune demande en attente.</p>
+          <p className="text-sm text-charcoal/60">{t("overview.pendingEmpty")}</p>
         ) : (
           <Card>
             <CardContent className="p-0">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Coopérative</TableHead>
-                    <TableHead>Région</TableHead>
-                    <TableHead>Statut</TableHead>
-                    <TableHead className="text-right">Action</TableHead>
+                    <TableHead>{t("overview.tableCoop")}</TableHead>
+                    <TableHead>{t("overview.tableRegion")}</TableHead>
+                    <TableHead>{t("overview.tableStatus")}</TableHead>
+                    <TableHead className="text-right">{t("overview.tableAction")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -104,8 +102,8 @@ export function AdminOverview() {
                         <StatusBadge status="pending" />
                       </TableCell>
                       <TableCell className="text-right">
-                        <Button size="sm" onClick={() => handleApprove(c.id)}>
-                          Approuver
+                        <Button size="sm" onClick={() => void handleApprove(c.id)}>
+                          {t("overview.approve")}
                         </Button>
                       </TableCell>
                     </TableRow>
@@ -117,7 +115,7 @@ export function AdminOverview() {
         )}
         <div className="mt-4 flex gap-3">
           <Button variant="outline" asChild>
-            <Link href="/dashboard/admin/inscriptions">Voir toutes les inscriptions</Link>
+            <Link href="/dashboard/admin/inscriptions">{t("overview.viewAll")}</Link>
           </Button>
         </div>
       </DashboardSection>

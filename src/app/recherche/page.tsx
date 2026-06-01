@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { ProductCatalogCard } from "@/components/products/ProductCatalogCard";
@@ -12,6 +13,8 @@ import { getCategories, getProducts } from "@/lib/api";
 import type { Categorie, Produit } from "@/types/product";
 
 export default function RecherchePage() {
+  const t = useTranslations("pages.search");
+  const tCommon = useTranslations("common");
   const searchParams = useSearchParams();
   const router = useRouter();
   const initialQ = searchParams.get("q") ?? "";
@@ -28,10 +31,7 @@ export default function RecherchePage() {
   useEffect(() => {
     const q = searchParams.get("q") ?? "";
     setLoading(true);
-    Promise.all([
-      getProducts({ search: q || undefined }),
-      getCategories(),
-    ])
+    Promise.all([getProducts({ search: q || undefined }), getCategories()])
       .then(([productsRes, categoriesRes]) => {
         setProducts(productsRes.data);
         setCategories(categoriesRes.data);
@@ -44,10 +44,7 @@ export default function RecherchePage() {
       if (categorieId && p.categorie.id !== categorieId) return false;
       const q = query.trim().toLowerCase();
       if (!q) return true;
-      return (
-        p.nom.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q)
-      );
+      return p.nom.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
     });
   }, [products, query, categorieId]);
 
@@ -59,20 +56,23 @@ export default function RecherchePage() {
 
   return (
     <div className="space-y-6">
-      <form onSubmit={handleSubmit} className="relative">
-        <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-charcoal/40" />
+      <form
+        onSubmit={handleSubmit}
+        className="flex w-full items-center gap-3 border-b border-burgundy/30 pb-1 focus-within:border-burgundy/60"
+      >
+        <Search className="h-5 w-5 shrink-0 stroke-1 text-charcoal/50" />
         <Input
           type="search"
-          placeholder="Rechercher un produit, une région..."
-          className="h-12 pl-12"
+          placeholder={t("placeholder")}
+          className="h-12 flex-1 border-0 bg-transparent px-0 shadow-none focus-visible:ring-0"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
       </form>
 
       <PageHeader
-        title={query ? `Résultats pour : ${query}` : "Recherche"}
-        description={`${filtered.length} produit${filtered.length !== 1 ? "s" : ""} trouvé${filtered.length !== 1 ? "s" : ""}`}
+        title={query ? t("resultsTitle", { query }) : t("title")}
+        description={t("count", { count: filtered.length })}
       />
 
       <CategoryPills
@@ -83,12 +83,12 @@ export default function RecherchePage() {
       />
 
       {loading ? (
-        <p className="text-center text-charcoal/60">Recherche en cours…</p>
+        <p className="text-center text-charcoal/60">{tCommon("loadingSearch")}</p>
       ) : filtered.length === 0 ? (
         <EmptyState
-          title="Aucun résultat"
-          description="Essayez un autre mot-clé ou explorez le catalogue complet."
-          actionLabel="Voir tout le catalogue"
+          title={t("emptyTitle")}
+          description={t("emptyDescription")}
+          actionLabel={t("emptyAction")}
           actionHref="/produits"
         />
       ) : (

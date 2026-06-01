@@ -1,7 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
+import { useApiErrorMessage } from "@/lib/i18n/api-error";
 import { useTopNotification } from "@/components/ui/top-notification";
 import { useAuth } from "@/contexts/auth-context";
 import { refreshSession, resendVerificationEmail, roleFromStored } from "@/lib/auth";
@@ -22,6 +24,8 @@ export function useSettingsAccount(mode: SettingsMode = "client") {
   const router = useRouter();
   const top = useTopNotification();
   const { user: stored, refreshUser, logout } = useAuth();
+  const t = useTranslations("settings");
+  const getApiError = useApiErrorMessage();
 
   const [account, setAccount] = useState<UserAccount | null>(null);
   const [loading, setLoading] = useState(true);
@@ -56,15 +60,17 @@ export function useSettingsAccount(mode: SettingsMode = "client") {
           refreshUser();
           return;
         } catch {
-          setError("Session expirée. Reconnectez-vous.");
+          setError(t("errors.session"));
           return;
         }
       }
-      setError(err instanceof ApiRequestError ? err.message : "Impossible de charger les paramètres.");
+      setError(
+        err instanceof ApiRequestError && err.message ? err.message : t("errors.load")
+      );
     } finally {
       setLoading(false);
     }
-  }, [refreshUser]);
+  }, [refreshUser, t]);
 
   useEffect(() => {
     void loadAccount();
@@ -82,7 +88,7 @@ export function useSettingsAccount(mode: SettingsMode = "client") {
     if (!file) return;
     const accept = "image/jpeg,image/png,image/webp";
     if (!accept.split(",").includes(file.type)) {
-      setError("Format accepté : JPEG, PNG ou WebP.");
+      setError(t("errors.format"));
       return;
     }
     setUploadingAvatar(true);
@@ -91,9 +97,9 @@ export function useSettingsAccount(mode: SettingsMode = "client") {
       const updated = await uploadUserAvatar(file);
       setAccount(updated);
       refreshUser();
-      notify("Photo mise à jour");
+      notify(t("toast.photoUpdated"));
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Téléversement impossible.");
+      setError(getApiError(err, "upload"));
     } finally {
       setUploadingAvatar(false);
     }
@@ -105,9 +111,9 @@ export function useSettingsAccount(mode: SettingsMode = "client") {
       const updated = await removeUserAvatar();
       setAccount(updated);
       refreshUser();
-      notify("Photo supprimée");
+      notify(t("toast.photoRemoved"));
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Suppression impossible.");
+      setError(getApiError(err));
     } finally {
       setUploadingAvatar(false);
     }
@@ -121,9 +127,9 @@ export function useSettingsAccount(mode: SettingsMode = "client") {
       const updated = await updateCurrentUserAccount({ nom: nom.trim() });
       setAccount(updated);
       refreshUser();
-      notify("Nom enregistré");
+      notify(t("toast.nameSaved"));
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Enregistrement impossible.");
+      setError(getApiError(err));
     } finally {
       setBusy(false);
     }
@@ -132,7 +138,7 @@ export function useSettingsAccount(mode: SettingsMode = "client") {
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (newPassword !== confirmPassword) {
-      setError("Les mots de passe ne correspondent pas.");
+      setError(t("errors.passwordMismatch"));
       return;
     }
     setBusy(true);
@@ -142,9 +148,9 @@ export function useSettingsAccount(mode: SettingsMode = "client") {
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
-      notify("Mot de passe modifié");
+      notify(t("toast.passwordChanged"));
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Modification impossible.");
+      setError(getApiError(err));
     } finally {
       setBusy(false);
     }
@@ -152,7 +158,7 @@ export function useSettingsAccount(mode: SettingsMode = "client") {
 
   const handleDeleteAccount = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!window.confirm("Cette action désactive définitivement votre compte. Continuer ?")) return;
+    if (!window.confirm(t("confirmDelete"))) return;
     setBusy(true);
     setError(null);
     try {
@@ -160,7 +166,7 @@ export function useSettingsAccount(mode: SettingsMode = "client") {
       logout();
       router.push("/login");
     } catch (err) {
-      setError(err instanceof ApiRequestError ? err.message : "Suppression impossible.");
+      setError(getApiError(err));
     } finally {
       setBusy(false);
     }
@@ -175,9 +181,9 @@ export function useSettingsAccount(mode: SettingsMode = "client") {
     if (!stored?.email) return;
     try {
       await resendVerificationEmail(stored.email);
-      notify("Email envoyé", "Vérifiez votre boîte de réception.");
+      notify(t("toast.emailSent"), t("toast.checkInbox"));
     } catch {
-      notify("Échec", "Impossible de renvoyer l’email.", "error");
+      notify(t("toast.sendFailed"), t("toast.resendFailed"), "error");
     }
   };
 

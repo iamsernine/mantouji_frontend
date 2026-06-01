@@ -1,0 +1,21 @@
+{
+  "explore": "المنتجات",
+  "home": "الرئيسية",
+  "cooperatives": "التعاونيات",
+  "favorites": "المفضلة",
+  "regions": "الجهات",
+  "myAccount": "حسابي",
+  "account": "الحساب",
+  "aria": {
+    "home": "منتوجي — الرئيسية",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "navigation": "التنقل"
+  },
+  "search": {
+    "open": "فتح البحث",
+    "close": "إغلاق البحث",
+    "label": "البحث عن منتج",
+    "placeholder": "تمر، أركان، عسل…"
+  }
+}

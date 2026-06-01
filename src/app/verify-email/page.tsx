@@ -3,24 +3,29 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Suspense, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ApiRequestError } from "@/lib/api-client";
+import { useApiErrorMessage } from "@/lib/i18n/api-error";
 import { verifyEmail } from "@/lib/auth";
 import { logos } from "@/lib/brand";
+import { LoadingFallback } from "@/components/i18n/LoadingFallback";
 
 type Status = "loading" | "success" | "error";
 
 function VerifyEmailContent() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token") ?? "";
+  const t = useTranslations("auth.verify");
+  const tCommon = useTranslations("common");
+  const getApiError = useApiErrorMessage();
   const [status, setStatus] = useState<Status>("loading");
   const [message, setMessage] = useState("");
 
   useEffect(() => {
     if (!token) {
       setStatus("error");
-      setMessage("Lien de confirmation invalide (jeton manquant).");
+      setMessage(t("invalidToken"));
       return;
     }
 
@@ -30,29 +35,25 @@ function VerifyEmailContent() {
         await verifyEmail(token);
         if (!cancelled) {
           setStatus("success");
-          setMessage("Votre email est confirmé. Vous pouvez maintenant vous connecter.");
+          setMessage(t("successBody"));
         }
       } catch (err) {
         if (cancelled) return;
         setStatus("error");
-        setMessage(
-          err instanceof ApiRequestError
-            ? err.message
-            : "Impossible de confirmer votre email. Le lien est peut-être expiré."
-        );
+        setMessage(getApiError(err));
       }
     })();
 
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, [token, t, getApiError]);
 
   return (
     <div className="mx-auto flex max-w-md flex-col px-4 py-12 pb-24">
       <Image
         src={logos.fullcolor}
-        alt="Mantouji"
+        alt={tCommon("brandAlt")}
         width={180}
         height={64}
         className="mb-8 h-14 w-auto"
@@ -60,27 +61,27 @@ function VerifyEmailContent() {
       <div className="rounded-2xl border border-charcoal/10 bg-white p-6">
         <h1 className="font-serif text-2xl text-burgundy">
           {status === "loading"
-            ? "Confirmation en cours…"
+            ? t("loadingTitle")
             : status === "success"
-              ? "Email confirmé"
-              : "Confirmation impossible"}
+              ? t("successTitle")
+              : t("errorTitle")}
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-charcoal/70">
-          {status === "loading" ? "Veuillez patienter pendant la vérification de votre compte." : message}
+          {status === "loading" ? t("loadingBody") : message}
         </p>
         <div className="mt-6 flex flex-col gap-3">
           {status === "success" ? (
             <Button asChild className="w-full">
-              <Link href="/login">Se connecter</Link>
+              <Link href="/login">{t("signIn")}</Link>
             </Button>
           ) : null}
           {status === "error" ? (
             <>
               <Button asChild className="w-full">
-                <Link href="/login?registered=1">Renvoyer l’email depuis la connexion</Link>
+                <Link href="/login?registered=1">{t("resendFromLogin")}</Link>
               </Button>
               <Button asChild variant="outline" className="w-full">
-                <Link href="/register">Créer un compte</Link>
+                <Link href="/register">{t("createAccount")}</Link>
               </Button>
             </>
           ) : null}
@@ -92,11 +93,7 @@ function VerifyEmailContent() {
 
 export default function VerifyEmailPage() {
   return (
-    <Suspense
-      fallback={
-        <p className="py-12 text-center text-charcoal/60">Chargement de la confirmation…</p>
-      }
-    >
+    <Suspense fallback={<LoadingFallback messageKey="loadingConfirm" />}>
       <VerifyEmailContent />
     </Suspense>
   );

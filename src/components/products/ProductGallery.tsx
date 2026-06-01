@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ProductImage } from "@/components/ui/product-image";
 import { cn } from "@/lib/utils";
@@ -15,9 +16,12 @@ type ProductGalleryProps = {
 
 export function ProductGallery({
   medias,
-  alt = "Produit",
+  alt,
   variant = "default",
 }: ProductGalleryProps) {
+  const t = useTranslations("products.gallery");
+  const tProducts = useTranslations("products");
+  const imageAlt = alt ?? tProducts("gallery.defaultAlt");
   const isShowcase = variant === "showcase";
   const images = medias.filter((m) => m.type === "image").slice(0, 3);
   const [active, setActive] = useState(0);
@@ -51,7 +55,7 @@ export function ProductGallery({
   if (!count) {
     return (
       <div className={singleShell}>
-        <ProductImage src="" alt={alt} sizes={imageSizes} priority className="object-cover" />
+        <ProductImage src="" alt={imageAlt} sizes={imageSizes} priority className="object-cover" />
       </div>
     );
   }
@@ -61,7 +65,7 @@ export function ProductGallery({
       <div className={singleShell}>
         <ProductImage
           src={images[0].url}
-          alt={images[0].alt ?? alt}
+          alt={images[0].alt ?? imageAlt}
           sizes={imageSizes}
           priority
           className="object-cover"
@@ -123,7 +127,7 @@ export function ProductGallery({
       )}
       role="region"
       aria-roledescription="carousel"
-      aria-label={`Photos de ${alt}`}
+      aria-label={t("carouselAria", { name: imageAlt })}
     >
       <div className={cn("relative flex items-center justify-center", trackMinH)}>
         <button
@@ -134,7 +138,7 @@ export function ProductGallery({
             navBtn,
             isShowcase && "-left-0.5 sm:left-0"
           )}
-          aria-label="Image précédente"
+          aria-label={t("prev")}
         >
           <ChevronLeft className={navIcon} />
         </button>
@@ -144,11 +148,11 @@ export function ProductGallery({
             type="button"
             onClick={() => setActive(prev)}
             className={sideSlide}
-            aria-label={`Voir image ${prev + 1}`}
+            aria-label={t("view", { n: prev + 1 })}
           >
             <ProductImage
               src={images[prev].url}
-              alt={images[prev].alt ?? alt}
+              alt={images[prev].alt ?? imageAlt}
               sizes={sideSizes}
               className="object-cover"
             />
@@ -157,7 +161,7 @@ export function ProductGallery({
           <div className={centerSlide}>
             <ProductImage
               src={current?.url ?? ""}
-              alt={current?.alt ?? alt}
+              alt={current?.alt ?? imageAlt}
               sizes={centerSizes}
               priority
               className="object-cover"
@@ -168,11 +172,11 @@ export function ProductGallery({
             type="button"
             onClick={() => setActive(next)}
             className={sideSlide}
-            aria-label={`Voir image ${next + 1}`}
+            aria-label={t("view", { n: next + 1 })}
           >
             <ProductImage
               src={images[next].url}
-              alt={images[next].alt ?? alt}
+              alt={images[next].alt ?? imageAlt}
               sizes={sideSizes}
               className="object-cover"
             />
@@ -187,7 +191,7 @@ export function ProductGallery({
             navBtn,
             isShowcase && "-right-0.5 sm:right-0"
           )}
-          aria-label="Image suivante"
+          aria-label={t("next")}
         >
           <ChevronRight className={navIcon} />
         </button>
@@ -209,7 +213,7 @@ export function ProductGallery({
               isShowcase ? "h-2.5 w-2.5 sm:h-3 sm:w-3" : "h-2 w-2",
               i === active ? "bg-burgundy scale-110" : "bg-charcoal/25 hover:bg-charcoal/40"
             )}
-            aria-label={`Image ${i + 1}`}
+            aria-label={t("thumb", { n: i + 1 })}
             aria-current={i === active ? "true" : undefined}
           />
         ))}
@@ -217,7 +221,7 @@ export function ProductGallery({
 
       {isShowcase ? (
         <p className="mt-2 text-center text-xs text-charcoal/45 sm:hidden">
-          Balayez ou utilisez les flèches pour voir les photos
+          {t("swipeHint")}
         </p>
       ) : null}
     </div>

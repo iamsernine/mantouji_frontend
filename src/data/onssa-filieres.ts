@@ -4,6 +4,10 @@ export type OnssaFiliere = {
   description?: string;
 };
 
+type OnssaFiliereNameTranslator = (
+  key: `onssaFilieres.${string}.nom`
+) => string;
+
 /** Filières ONSSA — agrément par filière, indépendant du produit précis. */
 export const onssaFilieres: OnssaFiliere[] = [
   { id: "huile-argan", nom: "Huile d'argan" },
@@ -38,6 +42,13 @@ export const onssaFilieres: OnssaFiliere[] = [
     nom: "Viandes transformées traditionnelles",
   },
 ];
+
+export function getOnssaFiliereName(
+  id: string,
+  t: OnssaFiliereNameTranslator
+): string {
+  return t(`onssaFilieres.${id}.nom`);
+}
 
 export function getOnssaFiliere(id: string) {
   return onssaFilieres.find((f) => f.id === id);

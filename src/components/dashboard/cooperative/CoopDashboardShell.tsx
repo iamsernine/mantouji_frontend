@@ -2,11 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { DashboardMobileHeader } from "@/components/dashboard/DashboardMobileHeader";
 import type { AnimatedMobileMenuLink } from "@/components/layout/AnimatedMobileMenu";
 import { CoopNavLinks } from "./CoopNavLinks";
-import { coopNavItems, coopStorefrontHref, coopStorefrontNavItem } from "./coop-nav";
+import {
+  coopStorefrontHref,
+  useCoopNavItems,
+  useCoopStorefrontNavItem,
+} from "./coop-nav";
 import { DashboardSidebarFooter } from "@/components/dashboard/DashboardSidebarFooter";
 import { useCoopDashboard } from "@/contexts/coop-dashboard-context";
 import { fetchCoopUnreadNotificationsCount } from "@/lib/coop-notifications-api";
@@ -16,6 +21,9 @@ export function CoopDashboardShell({ children }: { children: React.ReactNode }) 
   const { cooperative, coopId } = useCoopDashboard();
   const pathname = usePathname();
   const [unread, setUnread] = useState(0);
+  const t = useTranslations("coop.shell");
+  const coopNavItems = useCoopNavItems();
+  const storefrontNavItem = useCoopStorefrontNavItem();
 
   useEffect(() => {
     void fetchCoopUnreadNotificationsCount().then(setUnread);
@@ -28,7 +36,7 @@ export function CoopDashboardShell({ children }: { children: React.ReactNode }) 
       item.href === "/dashboard/cooperative"
         ? pathname === item.href
         : pathname.startsWith(item.href)
-    )?.label ?? "Espace coopérative";
+    )?.label ?? t("fallback");
 
   const menuLinks = useMemo((): AnimatedMobileMenuLink[] => {
     const primary = coopNavItems.map((item) => ({
@@ -37,10 +45,10 @@ export function CoopDashboardShell({ children }: { children: React.ReactNode }) 
       badge: item.badgeKey === "notifications" ? unread : undefined,
     }));
     const secondary = storefrontHref
-      ? [{ href: storefrontHref, label: coopStorefrontNavItem.label }]
+      ? [{ href: storefrontHref, label: storefrontNavItem.label }]
       : [];
     return [...primary, ...secondary];
-  }, [unread, storefrontHref]);
+  }, [coopNavItems, unread, storefrontHref, storefrontNavItem.label]);
 
   return (
     <div className="flex min-h-[100dvh] w-full flex-col bg-cream lg:flex-row">
@@ -50,10 +58,10 @@ export function CoopDashboardShell({ children }: { children: React.ReactNode }) 
             <BrandLogo priority />
           </Link>
           <p className="text-xs font-medium uppercase tracking-widest text-sage">
-            Espace coopérative
+            {t("eyebrow")}
           </p>
           <p className="mt-1 font-serif text-lg leading-tight text-burgundy">
-            {cooperative?.nomCooperative ?? "Coopérative"}
+            {cooperative?.nomCooperative ?? t("coopFallback")}
           </p>
         </div>
         <div className="flex-1 overflow-y-auto px-3 py-4">
@@ -61,7 +69,7 @@ export function CoopDashboardShell({ children }: { children: React.ReactNode }) 
         </div>
         <DashboardSidebarFooter
           accountHref="/dashboard/cooperative/parametres"
-          accountLabel="Compte de connexion"
+          accountLabel={t("accountLabel")}
         />
       </aside>
 
@@ -69,7 +77,7 @@ export function CoopDashboardShell({ children }: { children: React.ReactNode }) 
         homeHref="/dashboard/cooperative"
         logoHref="/dashboard/cooperative"
         centerMode="context"
-        eyebrow={cooperative?.nomCooperative ?? "Coopérative"}
+        eyebrow={cooperative?.nomCooperative ?? t("coopFallback")}
         title={currentLabel}
         menuLinks={menuLinks}
       />

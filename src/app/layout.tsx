@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Serif } from "next/font/google";
+import { Inter, Noto_Sans_Arabic, Noto_Serif } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { ConditionalChrome } from "@/components/layout/ConditionalChrome";
 import { AppProviders } from "@/components/providers/AppProviders";
 import "./globals.css";
@@ -16,30 +18,48 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Mantouji — Terroirs du Maroc",
-  description:
-    "Vitrine premium des produits du terroir marocain et des coopératives qui les portent.",
-  icons: {
-    icon: "/images/icon.svg",
-    shortcut: "/images/icon.svg",
-    apple: "/images/icon.svg",
-  },
-};
+const notoArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-arabic",
+  display: "swap",
+});
 
-export default function RootLayout({
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("metadata");
+  return {
+    title: t("title"),
+    description: t("description"),
+    icons: {
+      icon: "/images/icon.svg",
+      shortcut: "/images/icon.svg",
+      apple: "/images/icon.svg",
+    },
+  };
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+  const messages = await getMessages();
+  const dir = locale === "ar" ? "rtl" : "ltr";
+
   return (
-    <html lang="fr" className={`${notoSerif.variable} ${inter.variable}`}>
+    <html
+      lang={locale}
+      dir={dir}
+      className={`${notoSerif.variable} ${inter.variable} ${notoArabic.variable}`}
+    >
       <body className="min-h-screen bg-cream font-sans antialiased">
-        <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip">
-          <AppProviders>
-            <ConditionalChrome>{children}</ConditionalChrome>
-          </AppProviders>
-        </div>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip">
+            <AppProviders>
+              <ConditionalChrome>{children}</ConditionalChrome>
+            </AppProviders>
+          </div>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

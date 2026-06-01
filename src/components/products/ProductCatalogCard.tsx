@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { ProductThumbnail } from "@/components/ui/product-thumbnail";
 import { Heart, MapPin, MessageCircle } from "lucide-react";
 import { generateWhatsAppLink } from "@/lib/whatsapp";
@@ -14,9 +17,12 @@ export function ProductCatalogCard({
   produit,
   variant = "default",
 }: ProductCatalogCardProps) {
+  const t = useTranslations("products");
+  const tWhatsapp = useTranslations("whatsapp");
   const whatsappHref = generateWhatsAppLink(
-    produit.cooperative.nomCooperative ? "212600000000" : "212600000000",
-    produit.nom
+    "212600000000",
+    produit.nom,
+    tWhatsapp("messageProduct", { productName: produit.nom })
   );
 
   if (variant === "favorite") {
@@ -55,7 +61,7 @@ export function ProductCatalogCard({
               href={`/produits/${produit.id}`}
               className="text-sm uppercase tracking-widest text-burgundy"
             >
-              Détails →
+              {t("card.details")}
             </Link>
           </div>
         </div>
@@ -90,7 +96,7 @@ export function ProductCatalogCard({
               href={`/produits/${produit.id}`}
               className="text-sm uppercase tracking-widest text-burgundy"
             >
-              Voir la fiche
+              {t("card.view")}
             </Link>
             <Link
               href={whatsappHref}

@@ -1,0 +1,32 @@
+{
+  "title": "حسابي",
+  "guestPrompt": "سجّل الدخول للوصول إلى فضائك.",
+  "guestCta": "تسجيل الدخول",
+  "edit": "تعديل",
+  "emailUnverifiedTitle": "البريد غير مؤكد",
+  "emailUnverifiedBody": "أكّد عنوانك للتقييم والتعليق على المنتجات.",
+  "emailResend": "إعادة إرسال البريد",
+  "menu": {
+    "activity": "النشاط",
+    "favorites": "مفضلتي",
+    "favoritesEmpty": "مفضلاتكم",
+    "favoritesCount": "{count} منتج/منتجات",
+    "reviews": "تقييماتي",
+    "reviewsDesc": "الدرجات والتعليقات المنشورة",
+    "account": "الحساب",
+    "settings": "الإعدادات",
+    "settingsDesc": "الصورة، كلمة المرور، الأمان",
+    "logout": "تسجيل الخروج"
+  },
+  "reviews": {
+    "title": "تقييماتي",
+    "desc": "عدّل أو احذف درجاتك وتعليقاتك على المنتجات.",
+    "empty": "لم تنشروا أي تقييم بعد.",
+    "browse": "تصفح الكتالوج",
+    "pending": "قيد الانتظار",
+    "confirmDelete": "حذف هذا التقييم؟",
+    "toastDeleted": "تم حذف التقييم",
+    "toastUpdated": "تم تعديل التقييم",
+    "toastError": "خطأ"
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { SpreadsheetEditor } from "@/components/dashboard/SpreadsheetEditor";
 import {
   loadAccreditationsSheet,
@@ -14,6 +15,8 @@ import { cn } from "@/lib/utils";
 type SubTab = "filieres" | "accreditations";
 
 export function OnssaFullTablesPanel({ onSaved }: { onSaved?: () => void }) {
+  const t = useTranslations("admin.onssa");
+  const tCommon = useTranslations("common");
   const [sub, setSub] = useState<SubTab>("filieres");
   const [filieresSheet, setFilieresSheet] = useState<SpreadsheetData | null>(null);
   const [accredSheet, setAccredSheet] = useState<SpreadsheetData | null>(null);
@@ -29,35 +32,32 @@ export function OnssaFullTablesPanel({ onSaved }: { onSaved?: () => void }) {
   }, [refresh]);
 
   if (!filieresSheet || !accredSheet) {
-    return <p className="py-8 text-center text-charcoal/50">Chargement…</p>;
+    return <p className="py-8 text-center text-charcoal/50">{tCommon("loading")}</p>;
   }
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-charcoal/60">
-        Vue tableur complète — import/export CSV, édition en masse. Pas de cartes :
-        données brutes uniquement.
-      </p>
+      <p className="text-sm text-charcoal/60">{t("tablesDesc")}</p>
 
       <div className="flex gap-2 border-b border-charcoal/10">
         {(
           [
-            { id: "filieres" as const, label: "Table filières" },
-            { id: "accreditations" as const, label: "Table agréments" },
+            { id: "filieres" as const, label: t("tablesTabFilieres") },
+            { id: "accreditations" as const, label: t("tablesTabAccred") },
           ] as const
-        ).map((t) => (
+        ).map((tab) => (
           <button
-            key={t.id}
+            key={tab.id}
             type="button"
-            onClick={() => setSub(t.id)}
+            onClick={() => setSub(tab.id)}
             className={cn(
               "min-h-10 px-3 text-xs font-medium uppercase tracking-wide",
-              sub === t.id
+              sub === tab.id
                 ? "border-b-2 border-burgundy text-burgundy"
                 : "text-charcoal/50"
             )}
           >
-            {t.label}
+            {tab.label}
           </button>
         ))}
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +13,7 @@ import {
 } from "@/components/ui/sheet";
 import type { Disponibilite } from "@/types/api";
 import type { Categorie, Certification, Region } from "@/types/product";
+import { cn } from "@/lib/utils";
 
 export type ProductFiltersState = {
   search: string;
@@ -31,6 +33,12 @@ type ProductFiltersProps = {
   certifications: Certification[];
 };
 
+const selectClassName =
+  "flex h-11 w-full min-w-0 rounded-xl border border-charcoal/15 bg-white px-3 text-sm text-charcoal";
+
+const labelClassName =
+  "mb-1.5 block text-xs font-medium uppercase tracking-wide text-charcoal/70";
+
 function FilterFields({
   filters,
   onChange,
@@ -38,150 +46,232 @@ function FilterFields({
   categories,
   regions,
   certifications,
-}: ProductFiltersProps) {
+  layout = "vertical",
+}: ProductFiltersProps & { layout?: "vertical" | "horizontal" }) {
+  const t = useTranslations("products.filters");
+  const tAvail = useTranslations("products.availability");
+  const tCommon = useTranslations("common");
   const update = (patch: Partial<ProductFiltersState>) =>
     onChange({ ...filters, ...patch });
 
+  const isHorizontal = layout === "horizontal";
+
+  const fieldClass = (basis: string) =>
+    cn(isHorizontal ? cn("min-w-0", basis) : "w-full");
+
+  const resetButton = (
+    <Button
+      variant="ghost"
+      type="button"
+      className={cn(isHorizontal && "shrink-0 self-end")}
+      onClick={() =>
+        onChange({
+          search: "",
+          regionId: "",
+          categorieId: "",
+          certificationId: "",
+          prixMax: prixMaxRange,
+          disponibilite: "",
+        })
+      }
+    >
+      {t("reset")}
+    </Button>
+  );
+
   return (
-    <div className="flex flex-col gap-5">
-      <div>
-        <label className="mb-2 block text-sm font-medium text-charcoal">
-          Recherche
-        </label>
-        <Input
-          placeholder="Nom du produit..."
-          value={filters.search}
-          onChange={(e) => update({ search: e.target.value })}
-        />
-      </div>
-      <div>
-        <label className="mb-2 block text-sm font-medium text-charcoal">
-          Région
-        </label>
-        <select
-          className="flex h-11 w-full rounded-xl border border-charcoal/15 bg-white px-3 text-base"
-          value={filters.regionId}
-          onChange={(e) => update({ regionId: e.target.value })}
-        >
-          <option value="">Toutes les régions</option>
-          {regions.map((r) => (
-            <option key={r.id} value={r.id}>
-              {r.nom}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div>
-        <label className="mb-2 block text-sm font-medium text-charcoal">
-          Catégorie
-        </label>
-        <select
-          className="flex h-11 w-full rounded-xl border border-charcoal/15 bg-white px-3 text-base"
-          value={filters.categorieId}
-          onChange={(e) => update({ categorieId: e.target.value })}
-        >
-          <option value="">Toutes les catégories</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.icone} {c.nom}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div>
-        <label className="mb-2 block text-sm font-medium text-charcoal">
-          Certification
-        </label>
-        <select
-          className="flex h-11 w-full rounded-xl border border-charcoal/15 bg-white px-3 text-base"
-          value={filters.certificationId}
-          onChange={(e) => update({ certificationId: e.target.value })}
-        >
-          <option value="">Toutes</option>
-          {certifications.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.nom}
-            </option>
-          ))}
-        </select>
-      </div>
-      <div>
-        <label className="mb-2 block text-sm font-medium text-charcoal">
-          Prix max : {filters.prixMax} MAD
-        </label>
-        <input
-          type="range"
-          min={20}
-          max={prixMaxRange}
-          step={5}
-          value={filters.prixMax}
-          onChange={(e) => update({ prixMax: Number(e.target.value) })}
-          className="w-full accent-burgundy"
-        />
-      </div>
-      <div>
-        <label className="mb-2 block text-sm font-medium text-charcoal">
-          Disponibilité
-        </label>
-        <select
-          className="flex h-11 w-full rounded-xl border border-charcoal/15 bg-white px-3 text-base"
-          value={filters.disponibilite}
-          onChange={(e) =>
-            update({
-              disponibilite: e.target.value as ProductFiltersState["disponibilite"],
-            })
-          }
-        >
-          <option value="">Toutes</option>
-          <option value="EN_STOCK">En stock</option>
-          <option value="LIMITE">Stock limité</option>
-          <option value="RUPTURE">Rupture</option>
-        </select>
-      </div>
-      <Button
-        variant="ghost"
-        onClick={() =>
-          onChange({
-            search: "",
-            regionId: "",
-            categorieId: "",
-            certificationId: "",
-            prixMax: prixMaxRange,
-            disponibilite: "",
-          })
-        }
+    <div
+      className={cn(
+        isHorizontal
+          ? "flex flex-col gap-4"
+          : "flex flex-col gap-5",
+      )}
+    >
+      <div
+        className={cn(
+          isHorizontal &&
+            "flex flex-wrap items-end gap-x-4 gap-y-3",
+        )}
       >
-        Réinitialiser les filtres
-      </Button>
+        <div className={fieldClass(isHorizontal ? "min-w-[12rem] flex-[2] basis-56" : "")}>
+          <label className={labelClassName}>{t("search")}</label>
+          <Input
+            placeholder={t("searchPlaceholder")}
+            value={filters.search}
+            onChange={(e) => update({ search: e.target.value })}
+            className="h-11"
+          />
+        </div>
+
+        <div className={fieldClass(isHorizontal ? "min-w-[9rem] flex-1 basis-36" : "")}>
+          <label className={labelClassName}>{t("region")}</label>
+          <select
+            className={selectClassName}
+            value={filters.regionId}
+            onChange={(e) => update({ regionId: e.target.value })}
+          >
+            <option value="">{t("allRegions")}</option>
+            {regions.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.nom}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className={fieldClass(isHorizontal ? "min-w-[9rem] flex-1 basis-36" : "")}>
+          <label className={labelClassName}>{t("category")}</label>
+          <select
+            className={selectClassName}
+            value={filters.categorieId}
+            onChange={(e) => update({ categorieId: e.target.value })}
+          >
+            <option value="">{t("allCategories")}</option>
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.icone} {c.nom}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {!isHorizontal && (
+          <>
+            <div>
+              <label className={labelClassName}>{t("certification")}</label>
+              <select
+                className={selectClassName}
+                value={filters.certificationId}
+                onChange={(e) => update({ certificationId: e.target.value })}
+              >
+                <option value="">{tCommon("allFemale")}</option>
+                {certifications.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.nom}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className={labelClassName}>
+                {t("priceMax", { amount: filters.prixMax })}
+              </label>
+              <input
+                type="range"
+                min={20}
+                max={prixMaxRange}
+                step={5}
+                value={filters.prixMax}
+                onChange={(e) => update({ prixMax: Number(e.target.value) })}
+                className="w-full accent-burgundy"
+              />
+            </div>
+            <div>
+              <label className={labelClassName}>{t("availability")}</label>
+              <select
+                className={selectClassName}
+                value={filters.disponibilite}
+                onChange={(e) =>
+                  update({
+                    disponibilite: e.target.value as ProductFiltersState["disponibilite"],
+                  })
+                }
+              >
+                <option value="">{tCommon("allFemale")}</option>
+                <option value="EN_STOCK">{tAvail("inStock")}</option>
+                <option value="LIMITE">{tAvail("limited")}</option>
+                <option value="RUPTURE">{tAvail("out")}</option>
+              </select>
+            </div>
+          </>
+        )}
+      </div>
+
+      {isHorizontal && (
+        <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+          <div className="min-w-[9rem] flex-1 basis-36">
+            <label className={labelClassName}>{t("certification")}</label>
+            <select
+              className={selectClassName}
+              value={filters.certificationId}
+              onChange={(e) => update({ certificationId: e.target.value })}
+            >
+              <option value="">{tCommon("allFemale")}</option>
+              {certifications.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.nom}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="min-w-[10rem] flex-1 basis-40">
+            <label className={labelClassName}>{t("availability")}</label>
+            <select
+              className={selectClassName}
+              value={filters.disponibilite}
+              onChange={(e) =>
+                update({
+                  disponibilite: e.target.value as ProductFiltersState["disponibilite"],
+                })
+              }
+            >
+              <option value="">{tCommon("allFemale")}</option>
+              <option value="EN_STOCK">{tAvail("inStock")}</option>
+              <option value="LIMITE">{tAvail("limited")}</option>
+              <option value="RUPTURE">{tAvail("out")}</option>
+            </select>
+          </div>
+
+          <div className="min-w-[10rem] flex-[1.2] basis-44">
+            <label className={labelClassName}>
+              {t("priceMax", { amount: filters.prixMax })}
+            </label>
+            <input
+              type="range"
+              min={20}
+              max={prixMaxRange}
+              step={5}
+              value={filters.prixMax}
+              onChange={(e) => update({ prixMax: Number(e.target.value) })}
+              className="mt-3 w-full accent-burgundy"
+            />
+          </div>
+
+          {resetButton}
+        </div>
+      )}
+
+      {!isHorizontal && resetButton}
     </div>
   );
 }
 
 export function ProductFilters(props: ProductFiltersProps) {
+  const t = useTranslations("products.filters");
+
   return (
     <>
-      <aside className="hidden w-72 shrink-0 lg:block">
-        <div className="sticky top-28 border-t border-charcoal/10 py-6">
-          <h2 className="mb-4 font-serif text-lg font-semibold text-charcoal">
-            Filtres
-          </h2>
-          <FilterFields {...props} />
+      <section className="hidden md:block">
+        <h2 className="sr-only">{t("title")}</h2>
+        <div className="border-y border-charcoal/10 bg-cream/50 py-4">
+          <FilterFields {...props} layout="horizontal" />
         </div>
-      </aside>
+      </section>
 
-      <div className="lg:hidden">
+      <div className="md:hidden">
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="outline" className="w-full">
               <SlidersHorizontal className="h-4 w-4" />
-              Filtres
+              {t("title")}
             </Button>
           </SheetTrigger>
           <SheetContent>
             <SheetHeader>
-              <SheetTitle>Filtrer les produits</SheetTitle>
+              <SheetTitle>{t("sheetTitle")}</SheetTitle>
             </SheetHeader>
-            <FilterFields {...props} />
+            <FilterFields {...props} layout="vertical" />
           </SheetContent>
         </Sheet>
       </div>

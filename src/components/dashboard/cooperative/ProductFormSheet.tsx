@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
+import { useApiErrorMessage } from "@/lib/i18n/api-error";
 import { ImagePlus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -73,6 +75,10 @@ export function ProductFormSheet({
   product,
   onSubmit,
 }: ProductFormSheetProps) {
+  const t = useTranslations("coop.productForm");
+  const tAvail = useTranslations("products.availability");
+  const tCommon = useTranslations("common");
+  const getApiError = useApiErrorMessage();
   const [categories, setCategories] = useState<Categorie[]>([]);
   const [form, setForm] = useState<CoopProductInput>(emptyForm());
   const [existingMedias, setExistingMedias] = useState<ExistingMedia[]>([]);
@@ -123,11 +129,11 @@ export function ProductFormSheet({
     for (const file of Array.from(files)) {
       if (totalImages + next.length >= MAX_PRODUCT_IMAGES) break;
       if (!ACCEPTED_IMAGE_TYPES.split(",").includes(file.type)) {
-        setError("Format accepté : JPEG, PNG ou WebP.");
+        setError(t("errorsFormat"));
         return;
       }
       if (file.size > MAX_IMAGE_MB * 1024 * 1024) {
-        setError(`Image trop lourde (max. ${MAX_IMAGE_MB} Mo).`);
+        setError(t("errorsSize", { mb: MAX_IMAGE_MB }));
         return;
       }
       next.push({ file, preview: URL.createObjectURL(file) });
@@ -154,15 +160,15 @@ export function ProductFormSheet({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.nom.trim() || !form.description.trim()) {
-      setError("Le nom et la description sont obligatoires.");
+      setError(t("errorsRequired"));
       return;
     }
     if (form.prix <= 0) {
-      setError("Indiquez un prix supérieur à 0.");
+      setError(t("errorsPrice"));
       return;
     }
     if (!isEdit && totalImages < 1) {
-      setError("Ajoutez au moins une photo du produit.");
+      setError(t("errorsPhoto"));
       return;
     }
 
@@ -176,9 +182,7 @@ export function ProductFormSheet({
       });
       onOpenChange(false);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Enregistrement impossible. Réessayez."
-      );
+      setError(getApiError(err));
     } finally {
       setSubmitting(false);
     }
@@ -190,18 +194,17 @@ export function ProductFormSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="responsive" className="overflow-y-auto">
         <SheetHeader>
-          <SheetTitle>{isEdit ? "Modifier le produit" : "Nouveau produit"}</SheetTitle>
+          <SheetTitle>{isEdit ? t("edit") : t("new")}</SheetTitle>
           <SheetDescription className="sr-only">
-            {isEdit
-              ? "Modifiez les informations et les photos de votre produit."
-              : "Renseignez les informations et ajoutez jusqu'à 3 photos."}
+            {isEdit ? t("descEdit") : t("descNew")}
           </SheetDescription>
         </SheetHeader>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4 pb-8">
           <div>
             <label className="mb-2 block text-sm font-medium text-charcoal">
-              Photos du produit ({totalImages}/{MAX_PRODUCT_IMAGES}) {!isEdit && "*"}
+              {t("photos", { current: totalImages, max: MAX_PRODUCT_IMAGES })}{" "}
+              {!isEdit && "*"}
             </label>
             <div className="grid grid-cols-3 gap-2">
               {visibleExisting.map((m) => (
@@ -221,7 +224,7 @@ export function ProductFormSheet({
                     type="button"
                     onClick={() => removeExisting(m.id)}
                     className="absolute right-1 top-1 rounded-full bg-charcoal/70 p-1 text-cream"
-                    aria-label="Retirer"
+                    aria-label={tCommon("remove")}
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -244,7 +247,7 @@ export function ProductFormSheet({
                     type="button"
                     onClick={() => removePending(i)}
                     className="absolute right-1 top-1 rounded-full bg-charcoal/70 p-1 text-cream"
-                    aria-label="Retirer"
+                    aria-label={tCommon("remove")}
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -253,7 +256,7 @@ export function ProductFormSheet({
               {totalImages < MAX_PRODUCT_IMAGES && (
                 <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-charcoal/25 bg-sand/30 text-center transition-colors hover:border-burgundy/40">
                   <ImagePlus className="h-6 w-6 text-sage" />
-                  <span className="px-1 text-[10px] text-charcoal/60">Ajouter</span>
+                  <span className="px-1 text-[10px] text-charcoal/60">{t("addPhoto")}</span>
                   <input
                     type="file"
                     accept={ACCEPTED_IMAGE_TYPES}
@@ -265,19 +268,19 @@ export function ProductFormSheet({
               )}
             </div>
             <p className="mt-1 text-xs text-charcoal/50">
-              Carré, redimensionné automatiquement (480×480). JPEG, PNG ou WebP.
+              {t("photosHint")}
             </p>
           </div>
 
           <div>
             <label className="mb-2 block text-sm font-medium text-charcoal" htmlFor="nom">
-              Nom du produit
+              {t("fieldsName")}
             </label>
             <Input
               id="nom"
               value={form.nom}
               onChange={(e) => setForm((f) => ({ ...f, nom: e.target.value }))}
-              placeholder="Ex. Dattes Aziza de Figuig"
+              placeholder={t("placeholdersName")}
               required
             />
           </div>
@@ -287,14 +290,14 @@ export function ProductFormSheet({
               className="mb-2 block text-sm font-medium text-charcoal"
               htmlFor="description"
             >
-              Description courte
+              {t("fieldsShortDesc")}
             </label>
             <textarea
               id="description"
               className={textareaClass}
               value={form.description}
               onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-              placeholder="Résumé pour la fiche produit"
+              placeholder={t("placeholdersDesc")}
               required
             />
           </div>
@@ -302,7 +305,7 @@ export function ProductFormSheet({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-2 block text-sm font-medium text-charcoal" htmlFor="prix">
-                Prix (MAD)
+                {t("fieldsPrice")}
               </label>
               <Input
                 id="prix"
@@ -321,7 +324,7 @@ export function ProductFormSheet({
                 className="mb-2 block text-sm font-medium text-charcoal"
                 htmlFor="disponibilite"
               >
-                Disponibilité
+                {t("fieldsAvailability")}
               </label>
               <select
                 id="disponibilite"
@@ -334,9 +337,9 @@ export function ProductFormSheet({
                   }))
                 }
               >
-                <option value="EN_STOCK">En stock</option>
-                <option value="LIMITE">Stock limité</option>
-                <option value="RUPTURE">Rupture</option>
+                <option value="EN_STOCK">{tAvail("inStock")}</option>
+                <option value="LIMITE">{tAvail("limited")}</option>
+                <option value="RUPTURE">{tAvail("out")}</option>
               </select>
             </div>
           </div>
@@ -346,7 +349,7 @@ export function ProductFormSheet({
               className="mb-2 block text-sm font-medium text-charcoal"
               htmlFor="categorie"
             >
-              Catégorie
+              {t("fieldsCategory")}
             </label>
             <select
               id="categorie"
@@ -364,13 +367,13 @@ export function ProductFormSheet({
 
           <div>
             <label className="mb-2 block text-sm font-medium text-charcoal" htmlFor="origine">
-              Origine
+              {t("fieldsOrigin")}
             </label>
             <Input
               id="origine"
               value={form.origine}
               onChange={(e) => setForm((f) => ({ ...f, origine: e.target.value }))}
-              placeholder="Région, terroir"
+              placeholder={t("placeholdersOrigin")}
             />
           </div>
 
@@ -379,26 +382,26 @@ export function ProductFormSheet({
               className="mb-2 block text-sm font-medium text-charcoal"
               htmlFor="composition"
             >
-              Composition
+              {t("fieldsComposition")}
             </label>
             <Input
               id="composition"
               value={form.composition}
               onChange={(e) => setForm((f) => ({ ...f, composition: e.target.value }))}
-              placeholder="Ingrédients, 100% naturel…"
+              placeholder={t("placeholdersComposition")}
             />
           </div>
 
           <div>
             <label className="mb-2 block text-sm font-medium text-charcoal" htmlFor="histoire">
-              Histoire (optionnel)
+              {t("fieldsStory")}
             </label>
             <textarea
               id="histoire"
               className={textareaClass}
               value={form.histoire}
               onChange={(e) => setForm((f) => ({ ...f, histoire: e.target.value }))}
-              placeholder="Récit artisanal du produit"
+              placeholder={t("placeholdersStory")}
             />
           </div>
 
@@ -407,10 +410,10 @@ export function ProductFormSheet({
           <div className="flex flex-col gap-2 pt-2 sm:flex-row">
             <Button type="submit" className="w-full sm:flex-1" disabled={submitting}>
               {submitting
-                ? "Enregistrement…"
+                ? tCommon("saving")
                 : isEdit
-                  ? "Enregistrer"
-                  : "Créer le produit"}
+                  ? tCommon("save")
+                  : t("create")}
             </Button>
             <Button
               type="button"
@@ -419,7 +422,7 @@ export function ProductFormSheet({
               disabled={submitting}
               onClick={() => onOpenChange(false)}
             >
-              Annuler
+              {tCommon("cancel")}
             </Button>
           </div>
         </form>

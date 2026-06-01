@@ -1,0 +1,36 @@
+{
+  "tagline": "واجهة تراب المغرب — منتجات أصيلة وتعاونيات موثوقة.",
+  "columns": {
+    "explorer": {
+      "title": "استكشاف",
+      "produits": "المنتجات",
+      "cooperatives": "التعاونيات",
+      "regions": "الجهات",
+      "onssa": "ONSSA — القطاعات"
+    },
+    "mantouji": {
+      "title": "منتوجي",
+      "histoire": "قصتنا",
+      "recherche": "البحث",
+      "compte": "حسابي"
+    },
+    "aide": {
+      "title": "المساعدة",
+      "centre": "مركز المساعدة",
+      "contact": "اتصل بنا",
+      "whatsapp": "واتساب"
+    },
+    "legal": {
+      "title": "قانوني",
+      "mentions": "إشعارات قانونية",
+      "confidentialite": "الخصوصية",
+      "conditions": "شروط الاستخدام",
+      "cookies": "ملفات تعريف الارتباط"
+    }
+  },
+  "homeCta": {
+    "eyebrow": "مستعدون لتذوق الأصالة؟",
+    "title": "اطلب مباشرة دون وسيط.",
+    "whatsapp": "التواصل عبر واتساب"
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { createElement, useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ArrowLeft } from "lucide-react";
 import { getFiliereIcon } from "@/data/onssa-filiere-icons";
 import { SpreadsheetEditor } from "@/components/dashboard/SpreadsheetEditor";
@@ -20,6 +21,8 @@ type Props = {
 };
 
 export function FiliereAdminPanel({ filiere, onBack, onUpdated }: Props) {
+  const t = useTranslations("admin.onssa");
+  const tCommon = useTranslations("common");
   const [enBase, setEnBase] = useState(filiere.enBaseNationale);
   const [sheetData, setSheetData] = useState<SpreadsheetData | null>(null);
 
@@ -39,7 +42,7 @@ export function FiliereAdminPanel({ filiere, onBack, onUpdated }: Props) {
   );
 
   if (!sheetData) {
-    return <p className="py-8 text-center text-charcoal/50">Chargement…</p>;
+    return <p className="py-8 text-center text-charcoal/50">{tCommon("loading")}</p>;
   }
 
   const saveFiliereMeta = () => {
@@ -59,7 +62,7 @@ export function FiliereAdminPanel({ filiere, onBack, onUpdated }: Props) {
             onClick={onBack}
           >
             <ArrowLeft className="h-4 w-4" />
-            Filières
+            {t("filiereBack")}
           </Button>
           <div className="flex items-start gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-charcoal/15">
@@ -80,21 +83,18 @@ export function FiliereAdminPanel({ filiere, onBack, onUpdated }: Props) {
             checked={enBase}
             onChange={(e) => setEnBase(e.target.checked)}
           />
-          En base nationale ONSSA
+          {t("filiereInBase")}
         </label>
       </div>
 
       <div className="flex flex-wrap gap-2 px-4 pb-2">
         <Button type="button" size="sm" variant="outline" onClick={saveFiliereMeta}>
-          Enregistrer la filière
+          {t("filiereSave")}
         </Button>
       </div>
 
       <div className="border-t border-charcoal/10 p-4">
-        <p className="mb-3 text-sm text-charcoal/60">
-          Agréments pour cette filière — plusieurs lignes, colonnes filière
-          préremplies.
-        </p>
+        <p className="mb-3 text-sm text-charcoal/60">{t("filiereAccredHint")}</p>
         <SpreadsheetEditor
           key={sheetData.id}
           initial={sheetData}

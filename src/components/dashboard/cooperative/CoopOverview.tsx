@@ -1,6 +1,8 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { getOnssaFiliereName } from "@/data/onssa-filieres";
 import Link from "next/link";
 import { BarChart3, Bell, MessageSquare, Package, Plus, Shield, Star } from "lucide-react";
 import { DashboardSection } from "@/components/dashboard/DashboardSection";
@@ -9,10 +11,12 @@ import { Button } from "@/components/ui/button";
 import { useCoopDashboard } from "@/contexts/coop-dashboard-context";
 import { getApprovedFilieresForCoop } from "@/lib/onssa-accreditation-storage";
 import { fetchCoopUnreadNotificationsCount } from "@/lib/coop-notifications-api";
-import { getOnssaFiliereFromDb } from "@/lib/onssa-db-storage";
 import { formatPrice, productRatingStats } from "@/lib/utils";
 
 export function CoopOverview() {
+  const t = useTranslations("coop");
+  const tData = useTranslations("data");
+  const tCommon = useTranslations("common");
   const { coopId, cooperative, products, reviews, ready } = useCoopDashboard();
   const [unread, setUnread] = useState(0);
   const [approvedFilieres, setApprovedFilieres] = useState<string[]>([]);
@@ -45,43 +49,43 @@ export function CoopOverview() {
   const totalViews = products.reduce((s, p) => s + (p.viewsCount ?? 0), 0);
 
   if (!ready) {
-    return <p className="py-12 text-center text-charcoal/50">Chargement…</p>;
+    return <p className="py-12 text-center text-charcoal/50">{tCommon("loading")}</p>;
   }
 
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-sm font-medium uppercase tracking-widest text-sage">
-          Espace coopérative
-        </p>
+        <p className="text-sm font-medium uppercase tracking-widest text-sage">{t("shell.eyebrow")}</p>
         <h1 className="font-serif text-2xl text-burgundy sm:text-3xl">
-          {cooperative?.nomCooperative ?? "Tableau de bord"}
+          {cooperative?.nomCooperative ?? t("shell.dashboardFallback")}
         </h1>
-        <p className="mt-2 max-w-xl text-sm text-charcoal/65">
-          Gérez vos produits, consultez les avis clients et vos statistiques.
-        </p>
+        <p className="mt-2 max-w-xl text-sm text-charcoal/65">{t("overview.desc")}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <StatCard title="Produits" value={products.length} icon={Package} />
+        <StatCard title={t("overview.statsProducts")} value={products.length} icon={Package} />
         <StatCard
-          title="Avis"
+          title={t("overview.statsReviews")}
           value={totalReviews}
-          subtitle={globalAvg !== "—" ? `Note moy. ${globalAvg}` : "Aucun avis"}
+          subtitle={
+            globalAvg !== "—"
+              ? t("overview.statsAvgNote", { avg: globalAvg })
+              : t("overview.statsNoReviews")
+          }
           icon={MessageSquare}
           accent="sage"
         />
         <StatCard
-          title="Vues"
+          title={t("overview.statsViews")}
           value={totalViews}
-          subtitle="Fiches produit"
+          subtitle={t("overview.statsViewsSubtitle")}
           icon={BarChart3}
           accent="gold"
         />
         <StatCard
-          title="Notifications"
+          title={t("overview.statsNotifications")}
           value={unread}
-          subtitle="Non lues"
+          subtitle={t("overview.statsUnread")}
           icon={Bell}
           accent="burgundy"
         />
@@ -89,44 +93,45 @@ export function CoopOverview() {
 
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <Button asChild variant="outline" className="w-full sm:w-auto">
-          <Link href="/dashboard/cooperative/profil">Ma coopérative</Link>
+          <Link href="/dashboard/cooperative/profil">{t("nav.profile")}</Link>
         </Button>
         <Button asChild className="w-full sm:w-auto">
           <Link href="/dashboard/cooperative/produits">
             <Plus className="h-4 w-4" />
-            Gérer mes produits
+            {t("overview.manageProducts")}
           </Link>
         </Button>
         <Button variant="outline" asChild className="w-full sm:w-auto">
           <Link href="/dashboard/cooperative/avis">
             <MessageSquare className="h-4 w-4" />
-            Avis clients
+            {t("nav.reviews")}
           </Link>
         </Button>
         <Button variant="outline" asChild className="w-full sm:w-auto">
           <Link href="/dashboard/cooperative/analytique">
             <BarChart3 className="h-4 w-4" />
-            Analytique
+            {t("nav.analytics")}
           </Link>
         </Button>
         <Button variant="outline" asChild className="w-full sm:w-auto">
           <Link href="/dashboard/cooperative/notifications">
             <Bell className="h-4 w-4" />
-            Notifications{unread > 0 ? ` (${unread})` : ""}
+            {t("nav.notifications")}
+            {unread > 0 ? ` (${unread})` : ""}
           </Link>
         </Button>
         <Button variant="outline" asChild className="w-full sm:w-auto">
           <Link href="/dashboard/cooperative/onssa">
             <Shield className="h-4 w-4" />
-            ONSSA — Filières
+            {t("nav.onssa")}
           </Link>
         </Button>
       </div>
 
       {approvedFilieres.length > 0 && (
         <DashboardSection
-          title="Filières agréées ONSSA"
-          description="Agrément par filière d'activité"
+          title={t("overview.onssaSection")}
+          description={t("overview.onssaDesc")}
         >
           <ul className="flex flex-wrap gap-2">
             {approvedFilieres.map((id) => (
@@ -134,7 +139,7 @@ export function CoopOverview() {
                 key={id}
                 className="border border-sage/40 bg-sage-light/40 px-3 py-1.5 text-sm text-charcoal"
               >
-                {getOnssaFiliereFromDb(id)?.nom ?? id}
+                {getOnssaFiliereName(id, tData)}
               </li>
             ))}
           </ul>
@@ -143,8 +148,8 @@ export function CoopOverview() {
 
       {reviews.length > 0 ? (
         <DashboardSection
-          title="Derniers avis clients"
-          description="Données API — lecture seule"
+          title={t("overview.latestReviews")}
+          description={t("overview.latestReviewsDesc")}
         >
           <ul className="space-y-3">
             {reviews.slice(0, 3).map((a) => (
@@ -170,14 +175,14 @@ export function CoopOverview() {
             href="/dashboard/cooperative/avis"
             className="mt-3 inline-block text-sm font-semibold text-burgundy hover:underline"
           >
-            Voir tous les avis
+            {t("overview.viewReviews")}
           </Link>
         </DashboardSection>
       ) : null}
 
       <DashboardSection
-        title="Derniers produits"
-        description="Notes synchronisées avec le site public"
+        title={t("overview.latestProducts")}
+        description={t("overview.latestProductsDesc")}
       >
         <ul className="space-y-3">
           {products.slice(0, 4).map((p) => {
@@ -198,7 +203,7 @@ export function CoopOverview() {
                       {average} ({count})
                     </span>
                   ) : (
-                    "Sans avis"
+                    t("products.noReviews")
                   )}
                 </p>
               </li>

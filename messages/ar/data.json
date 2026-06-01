@@ -1,0 +1,92 @@
+{
+  "moroccoRegionNames": {
+    "MA01": "طنجة-تطوان-الحسيمة",
+    "MA02": "الشرق",
+    "MA03": "فاس-مكناس",
+    "MA04": "الرباط-سلا-القنيطرة",
+    "MA05": "بني ملال-خنيفرة",
+    "MA06": "الدار البيضاء-سطات",
+    "MA07": "مراكش-آسفي",
+    "MA08": "درعة-تافيلالت",
+    "MA09": "سوس-ماسة",
+    "MA10": "كلميم-واد نون",
+    "MA11": "العيون-الساقية الحمراء",
+    "MA12": "الداخلة-وادي الذهب"
+  },
+  "onssaFilieres": {
+    "huile-argan": {
+      "nom": "زيت الأركان"
+    },
+    "huile-olive": {
+      "nom": "زيت الزيتون"
+    },
+    "dattes": {
+      "nom": "التمر"
+    },
+    "safran": {
+      "nom": "الزعفران"
+    },
+    "miel": {
+      "nom": "العسل"
+    },
+    "pam": {
+      "nom": "النباتات العطرية والطبية"
+    },
+    "cactus": {
+      "nom": "الصبار"
+    },
+    "rose-parfum": {
+      "nom": "ورد العطر"
+    },
+    "cereales-couscous": {
+      "nom": "المحاصيل الحبوبية والكسكس"
+    },
+    "fromages-laitiers": {
+      "nom": "الأجبان ومنتجات الألبان"
+    },
+    "fruits-secs": {
+      "nom": "الفواكه المجففة"
+    },
+    "apiculture": {
+      "nom": "منتجات تربية النحل"
+    },
+    "biologiques": {
+      "nom": "المنتجات البيولوجية"
+    },
+    "epices": {
+      "nom": "التوابل"
+    },
+    "truffes": {
+      "nom": "الكمأ"
+    },
+    "escargots": {
+      "nom": "الحلزون"
+    },
+    "caroube": {
+      "nom": "الخروب"
+    },
+    "grenade": {
+      "nom": "الرمان"
+    },
+    "figue-barbarie": {
+      "nom": "تين الصبار"
+    },
+    "produits-forestiers": {
+      "nom": "المنتجات الغابوية"
+    },
+    "halieutiques-transformes": {
+      "nom": "منتجات الصيد المحولة"
+    },
+    "viandes-transformees": {
+      "nom": "اللحوم المحولة التقليدية"
+    }
+  },
+  "coopProofLabels": {
+    "statuts": "النظام الأساسي للتعاونية",
+    "registre_commerce": "السجل التجاري / ICE",
+    "identite_responsable": "وثيقة هوية المسؤول",
+    "attestation_fiscale": "شهادة ضريبية (اختياري)",
+    "autre": "وثيقة أخرى (اختياري)"
+  },
+  "defaultCoopName": "تعاونية"
+}

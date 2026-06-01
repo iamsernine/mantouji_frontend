@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { StatusBadge } from "@/components/dashboard/StatusBadge";
 import { Input } from "@/components/ui/input";
 import {
@@ -11,6 +12,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { getOnssaFiliereName } from "@/data/onssa-filieres";
+import { useFormat } from "@/lib/i18n/use-format";
 import { getOnssaFiliereFromDb } from "@/lib/onssa-db-storage";
 import { loadOnssaDemands } from "@/lib/onssa-accreditation-storage";
 import type { OnssaAccreditationDemand } from "@/types/onssa";
@@ -18,6 +21,10 @@ import type { OnssaAccreditationDemand } from "@/types/onssa";
 type StatusFilter = "all" | "approved" | "rejected";
 
 export function OnssaDemandJournal() {
+  const t = useTranslations("admin.onssa");
+  const tData = useTranslations("data");
+  const tCommon = useTranslations("common");
+  const { formatDateTime } = useFormat();
   const [demands, setDemands] = useState<OnssaAccreditationDemand[]>([]);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [filiereFilter, setFiliereFilter] = useState("");
@@ -26,8 +33,7 @@ export function OnssaDemandJournal() {
   const refresh = useCallback(() => {
     setDemands(
       loadOnssaDemands().sort(
-        (a, b) =>
-          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
       )
     );
   }, []);
@@ -40,9 +46,9 @@ export function OnssaDemandJournal() {
     const ids = [...new Set(demands.map((d) => d.filiereId))];
     return ids.map((id) => ({
       id,
-      nom: getOnssaFiliereFromDb(id)?.nom ?? id,
+      nom: getOnssaFiliereFromDb(id)?.nom ?? getOnssaFiliereName(id, tData),
     }));
-  }, [demands]);
+  }, [demands, tData]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -51,7 +57,8 @@ export function OnssaDemandJournal() {
       if (filiereFilter && d.filiereId !== filiereFilter) return false;
       if (!q) return true;
       const filiereNom =
-        getOnssaFiliereFromDb(d.filiereId)?.nom?.toLowerCase() ?? "";
+        getOnssaFiliereFromDb(d.filiereId)?.nom?.toLowerCase() ??
+        getOnssaFiliereName(d.filiereId, tData).toLowerCase();
       return (
         d.coopName.toLowerCase().includes(q) ||
         d.coopId.toLowerCase().includes(q) ||
@@ -59,45 +66,48 @@ export function OnssaDemandJournal() {
         filiereNom.includes(q)
       );
     });
-  }, [demands, statusFilter, filiereFilter, search]);
+  }, [demands, statusFilter, filiereFilter, search, tData]);
+
+  const entrySuffix =
+    filtered.length === 1 ? t("journalEntryOne") : t("journalEntryMany");
 
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 gap-3 border border-charcoal/10 bg-white p-3 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-charcoal/55">
-            Recherche
+            {t("journalSearch")}
           </label>
           <Input
-            placeholder="Coop, filière…"
+            placeholder={t("journalSearchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
         <div>
           <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-charcoal/55">
-            Statut
+            {t("journalStatus")}
           </label>
           <select
             className="flex h-11 w-full border border-charcoal/15 bg-white px-3 text-sm"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
           >
-            <option value="all">Tous</option>
-            <option value="approved">Accordé</option>
-            <option value="rejected">Refusé</option>
+            <option value="all">{t("journalStatusAll")}</option>
+            <option value="approved">{t("journalStatusApproved")}</option>
+            <option value="rejected">{t("journalStatusRejected")}</option>
           </select>
         </div>
         <div>
           <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-charcoal/55">
-            Filière
+            {t("journalFiliere")}
           </label>
           <select
             className="flex h-11 w-full border border-charcoal/15 bg-white px-3 text-sm"
             value={filiereFilter}
             onChange={(e) => setFiliereFilter(e.target.value)}
           >
-            <option value="">Toutes</option>
+            <option value="">{tCommon("allFemale")}</option>
             {filiereOptions.map((f) => (
               <option key={f.id} value={f.id}>
                 {f.nom}
@@ -107,8 +117,11 @@ export function OnssaDemandJournal() {
         </div>
         <div className="flex items-end">
           <p className="text-sm text-charcoal/60">
-            {filtered.length} / {demands.length} entrée
-            {filtered.length !== 1 ? "s" : ""}
+            {t("journalEntries", {
+              filtered: filtered.length,
+              total: demands.length,
+              suffix: entrySuffix,
+            })}
           </p>
         </div>
       </div>
@@ -116,42 +129,40 @@ export function OnssaDemandJournal() {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Date</TableHead>
-            <TableHead>Coopérative</TableHead>
-            <TableHead>Filière</TableHead>
-            <TableHead>En base</TableHead>
-            <TableHead>Statut</TableHead>
-            <TableHead className="hidden md:table-cell">Motif</TableHead>
+            <TableHead>{t("journalDate")}</TableHead>
+            <TableHead>{t("journalCoop")}</TableHead>
+            <TableHead>{t("journalFiliere")}</TableHead>
+            <TableHead>{t("journalInBase")}</TableHead>
+            <TableHead>{t("journalStatus")}</TableHead>
+            <TableHead className="hidden md:table-cell">{t("journalReason")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {filtered.length === 0 ? (
             <TableRow>
               <TableCell colSpan={6} className="py-8 text-center text-charcoal/50">
-                Aucune demande ne correspond aux filtres.
+                {t("journalEmptyFilter")}
               </TableCell>
             </TableRow>
           ) : (
             filtered.map((d) => (
               <TableRow key={d.id}>
                 <TableCell className="whitespace-nowrap text-charcoal/70">
-                  {new Date(d.createdAt).toLocaleString("fr-FR", {
-                    dateStyle: "short",
-                    timeStyle: "short",
-                  })}
+                  {formatDateTime(d.createdAt, { dateStyle: "short", timeStyle: "short" })}
                 </TableCell>
                 <TableCell>
                   <p className="font-medium">{d.coopName}</p>
                   <p className="text-xs text-charcoal/45">{d.coopId}</p>
                 </TableCell>
                 <TableCell>
-                  {getOnssaFiliereFromDb(d.filiereId)?.nom ?? d.filiereId}
+                  {getOnssaFiliereFromDb(d.filiereId)?.nom ??
+                    getOnssaFiliereName(d.filiereId, tData)}
                 </TableCell>
                 <TableCell className="text-sm">
                   {d.inOnssaDatabase ? (
-                    <span className="text-sage">Oui</span>
+                    <span className="text-sage">{t("journalYes")}</span>
                   ) : (
-                    <span className="text-burgundy">Non</span>
+                    <span className="text-burgundy">{t("journalNo")}</span>
                   )}
                 </TableCell>
                 <TableCell>

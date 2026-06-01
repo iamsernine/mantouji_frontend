@@ -1,16 +1,13 @@
+import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/ui/PageHeader";
 
-export default function AdminHistoriquePage() {
+export default async function AdminHistoriquePage() {
+  const t = await getTranslations("pages.adminHistorique");
+
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Historique"
-        description="L'historique des actions admin sera disponible dans une prochaine version API."
-      />
-      <p className="text-sm text-charcoal/60">
-        Les validations de coopératives et modération des avis sont gérées depuis le tableau de
-        bord et les inscriptions en attente.
-      </p>
+      <PageHeader title={t("title")} description={t("description")} />
+      <p className="text-sm text-charcoal/60">{t("body")}</p>
     </div>
   );
 }

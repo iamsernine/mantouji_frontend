@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
-import { footerColumns } from "@/lib/footer-links";
+import { useFooterColumns } from "@/lib/footer-links";
 import { cn } from "@/lib/utils";
 
 export function FooterLinks({ className }: { className?: string }) {
+  const footerColumns = useFooterColumns();
+
   return (
     <div
       className={cn(

@@ -1,0 +1,79 @@
+{
+  "title": "Paramètres",
+  "logout": "Déconnexion",
+  "session": "Session",
+  "sessionDescription": "Déconnectez-vous de cet appareil.",
+  "languageTitle": "Langue",
+  "languageDescription": "Choisissez la langue d'affichage de Mantouji.",
+  "profilePhoto": "Photo de profil",
+  "contactName": "Nom du contact",
+  "name": "Nom",
+  "fullName": "Nom complet",
+  "loginEmail": "Email de connexion",
+  "email": "Email",
+  "password": "Mot de passe",
+  "deleteAccount": "Supprimer le compte",
+  "hub": {
+    "titleClient": "Paramètres",
+    "titleCoop": "Compte de connexion",
+    "titleAdmin": "Mon compte administrateur",
+    "descClient": "Compte, sécurité et confidentialité.",
+    "descCoop": "Identifiants du responsable — non affichés sur la vitrine publique. Modifiez la coopérative depuis « Ma coopérative ».",
+    "descAdmin": "Identifiants de connexion à l'espace d'administration Mantouji."
+  },
+  "back": {
+    "default": "Retour",
+    "account": "Mon compte",
+    "coop": "Ma coopérative",
+    "admin": "Administration"
+  },
+  "avatar": {
+    "title": "Photo de profil",
+    "description": "JPEG, PNG ou WebP. Sans photo, vos initiales s'affichent.",
+    "uploading": "Envoi…",
+    "modify": "Modifier",
+    "remove": "Supprimer"
+  },
+  "nameSection": {
+    "descCoop": "Personne responsable du compte — non affiché sur la vitrine.",
+    "descAdmin": "Nom affiché sur votre compte administrateur."
+  },
+  "emailSection": {
+    "descAdmin": "Adresse utilisée pour vous connecter à l'administration.",
+    "descClient": "Votre adresse ne peut pas être modifiée ici.",
+    "unverified": "Email non vérifié",
+    "resend": "Renvoyer l'email de confirmation"
+  },
+  "passwordSection": {
+    "current": "Mot de passe actuel",
+    "new": "Nouveau mot de passe",
+    "confirm": "Confirmer le nouveau mot de passe",
+    "update": "Mettre à jour le mot de passe",
+    "updating": "Modification…"
+  },
+  "deleteSection": {
+    "description": "Votre compte sera désactivé. Cette action est irréversible.",
+    "confirmPlaceholder": "Confirmez avec votre mot de passe",
+    "submit": "Supprimer mon compte",
+    "adminBlocked": "Non disponible pour les administrateurs"
+  },
+  "errors": {
+    "session": "Session expirée. Reconnectez-vous.",
+    "load": "Impossible de charger les paramètres.",
+    "format": "Format accepté : JPEG, PNG ou WebP.",
+    "upload": "Téléversement impossible.",
+    "remove": "Suppression impossible.",
+    "passwordMismatch": "Les mots de passe ne correspondent pas."
+  },
+  "toast": {
+    "photoUpdated": "Photo mise à jour",
+    "photoRemoved": "Photo supprimée",
+    "nameSaved": "Nom enregistré",
+    "passwordChanged": "Mot de passe modifié",
+    "emailSent": "Email envoyé",
+    "checkInbox": "Vérifiez votre boîte de réception.",
+    "sendFailed": "Échec",
+    "resendFailed": "Impossible de renvoyer l'email."
+  },
+  "confirmDelete": "Cette action désactive définitivement votre compte. Continuer ?"
+}

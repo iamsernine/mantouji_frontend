@@ -1,0 +1,32 @@
+{
+  "title": "Mon compte",
+  "guestPrompt": "Connectez-vous pour accéder à votre espace.",
+  "guestCta": "Se connecter",
+  "edit": "Modifier",
+  "emailUnverifiedTitle": "Email non vérifié",
+  "emailUnverifiedBody": "Confirmez votre adresse pour noter et commenter les produits.",
+  "emailResend": "Renvoyer l'email",
+  "menu": {
+    "activity": "Activité",
+    "favorites": "Mes favoris",
+    "favoritesEmpty": "Vos coups de cœur",
+    "favoritesCount": "{count} produit(s)",
+    "reviews": "Mes avis",
+    "reviewsDesc": "Notes et commentaires publiés",
+    "account": "Compte",
+    "settings": "Paramètres",
+    "settingsDesc": "Photo, mot de passe, sécurité",
+    "logout": "Déconnexion"
+  },
+  "reviews": {
+    "title": "Mes avis",
+    "desc": "Modifiez ou supprimez vos notes et commentaires sur les produits.",
+    "empty": "Vous n'avez pas encore publié d'avis.",
+    "browse": "Parcourir le catalogue",
+    "pending": "En attente",
+    "confirmDelete": "Supprimer cet avis ?",
+    "toastDeleted": "Avis supprimé",
+    "toastUpdated": "Avis modifié",
+    "toastError": "Erreur"
+  }
+}

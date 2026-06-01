@@ -13,38 +13,46 @@ import {
 } from "@/components/layout/AnimatedMobileMenu";
 import { mobileMenuSmooth } from "@/lib/mobile-menu-motion";
 import { useAuth } from "@/contexts/auth-context";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
-const explorerLink: AnimatedMobileMenuLink = {
-  href: "/produits",
-  label: "Explorer",
-  isActive: (pathname) =>
-    pathname.startsWith("/produits") ||
-    pathname.startsWith("/cooperatives") ||
-    pathname.startsWith("/regions"),
-};
+function useMainNavLinks(isAuthenticated: boolean): AnimatedMobileMenuLink[] {
+  const t = useTranslations("nav");
 
-function buildMainNavLinks(isAuthenticated: boolean): AnimatedMobileMenuLink[] {
+  const explorerLink: AnimatedMobileMenuLink = {
+    href: "/produits",
+    label: t("explore"),
+    isActive: (pathname) =>
+      pathname.startsWith("/produits") ||
+      pathname.startsWith("/cooperatives") ||
+      pathname.startsWith("/regions"),
+  };
+
   return [
-    { href: "/", label: "Accueil" },
+    { href: "/", label: t("home") },
     explorerLink,
-    { href: "/cooperatives", label: "Coopératives" },
+    { href: "/cooperatives", label: t("cooperatives") },
     isAuthenticated
-      ? { href: "/favoris", label: "Favoris" }
-      : { href: "/regions", label: "Régions" },
+      ? { href: "/favoris", label: t("favorites") }
+      : { href: "/regions", label: t("regions") },
   ];
 }
 
 export function Navbar() {
   const { user } = useAuth();
   const pathname = usePathname();
-  const mainLinks = useMemo(() => buildMainNavLinks(Boolean(user)), [user]);
+  const t = useTranslations("nav");
+  const mainLinks = useMainNavLinks(Boolean(user));
   const links = useMemo(
     () => [
       ...mainLinks,
-      { href: user ? "/compte" : "/login", label: user ? "Mon compte" : "Compte" },
+      {
+        href: user ? "/compte" : "/login",
+        label: user ? t("myAccount") : t("account"),
+      },
     ],
-    [mainLinks, user]
+    [mainLinks, user, t],
   );
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
@@ -91,7 +99,7 @@ export function Navbar() {
         <Link
           href="/"
           className="flex shrink-0 items-center overflow-hidden"
-          aria-label="Mantouji — accueil"
+          aria-label={t("aria.home")}
         >
           <BrandLogo priority />
         </Link>
@@ -100,7 +108,8 @@ export function Navbar() {
           <NavbarSearch variant="desktop" className="w-full max-w-[320px]" />
         </div>
 
-        <nav className="flex shrink-0 items-center justify-end gap-6 lg:gap-8">
+        <nav className="flex shrink-0 items-center justify-end gap-4 lg:gap-6">
+          <LanguageSwitcher className="hidden sm:flex" />
           {[...desktopLinks, links[links.length - 1]].map((l) => {
             const active = l.isActive
               ? l.isActive(pathname)
@@ -156,7 +165,7 @@ export function Navbar() {
                     type="button"
                     className="flex h-11 w-11 shrink-0 items-center justify-center text-charcoal transition-colors hover:text-burgundy"
                     onClick={() => setMenuOpen(!menuOpen)}
-                    aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+                    aria-label={menuOpen ? t("aria.closeMenu") : t("aria.openMenu")}
                     aria-expanded={menuOpen}
                   >
                     {menuOpen ? (
@@ -170,7 +179,7 @@ export function Navbar() {
                     <Link
                       href="/"
                       className="flex max-w-[52vw] items-center justify-center overflow-hidden"
-                      aria-label="Mantouji — accueil"
+                      aria-label={t("aria.home")}
                     >
                       <BrandLogo priority />
                     </Link>

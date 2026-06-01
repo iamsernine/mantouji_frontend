@@ -6,21 +6,31 @@ import { ArrowLeft } from "lucide-react";
 import { SettingsSectionContent } from "@/components/account/SettingsSectionContent";
 import { AccountMenuGroup, AccountMenuRow } from "@/components/account/AccountMenuRow";
 import { LogOut } from "lucide-react";
-import {
-  getSettingsNavItems,
-  settingsSectionTitle,
-  type SettingsMode,
-  type SettingsSectionId,
-} from "@/components/account/settings-nav";
+import { getSettingsNavItems, type SettingsMode, type SettingsSectionId } from "@/components/account/settings-nav";
+import { useSettingsSectionLabel } from "@/components/account/use-settings-labels";
 import { useSettingsAccount } from "@/components/account/use-settings-account";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 type MobileView = "list" | "section";
 
+function SettingsMenuRow({
+  item,
+  mode,
+  onSelect,
+}: {
+  item: ReturnType<typeof getSettingsNavItems>[number];
+  mode: SettingsMode;
+  onSelect: () => void;
+}) {
+  const label = useSettingsSectionLabel(item.id, mode);
+  return <AccountMenuRow icon={item.icon} label={label} onClick={onSelect} />;
+}
+
 export function SettingsHub({
   backHref,
-  backLabel = "Retour",
+  backLabel,
   className,
   mode = "client",
 }: {
@@ -30,7 +40,11 @@ export function SettingsHub({
   mode?: SettingsMode;
 }) {
   const s = useSettingsAccount(mode);
+  const t = useTranslations("settings");
+  const tCommon = useTranslations("common");
+  const resolvedBackLabel = backLabel ?? tCommon("back");
   const navItems = getSettingsNavItems(mode);
+  const sectionTitle = useSettingsSectionLabel(s.activeSection, mode);
   const [mobileView, setMobileView] = useState<MobileView>("list");
 
   const openSection = (id: SettingsSectionId) => {
@@ -40,7 +54,7 @@ export function SettingsHub({
   };
 
   if (s.loading && !s.account) {
-    return <p className="py-8 text-center text-sm text-charcoal/60">Chargement…</p>;
+    return <p className="py-8 text-center text-sm text-charcoal/60">{tCommon("loading")}</p>;
   }
 
   return (
@@ -51,21 +65,21 @@ export function SettingsHub({
           className="inline-flex items-center gap-2 text-sm font-medium text-burgundy lg:hidden"
         >
           <ArrowLeft className="h-4 w-4" />
-          {backLabel}
+          {resolvedBackLabel}
         </Link>
         <h1 className="mt-2 font-serif text-2xl text-burgundy lg:mt-0 lg:text-3xl">
           {mode === "cooperative"
-            ? "Compte de connexion"
+            ? t("hub.titleCoop")
             : mode === "admin"
-              ? "Mon compte administrateur"
-              : "Paramètres"}
+              ? t("hub.titleAdmin")
+              : t("hub.titleClient")}
         </h1>
         <p className="mt-1 text-sm text-charcoal/60">
           {mode === "cooperative"
-            ? "Identifiants du responsable — non affichés sur la vitrine publique. Modifiez la coopérative depuis « Ma coopérative »."
+            ? t("hub.descCoop")
             : mode === "admin"
-              ? "Identifiants de connexion à l’espace d’administration Mantouji."
-              : "Compte, sécurité et confidentialité."}
+              ? t("hub.descAdmin")
+              : t("hub.descClient")}
         </p>
       </div>
 
@@ -74,17 +88,17 @@ export function SettingsHub({
         {mobileView === "list" ? (
           <AccountMenuGroup>
             {navItems.map((item) => (
-              <AccountMenuRow
+              <SettingsMenuRow
                 key={item.id}
-                icon={item.icon}
-                label={item.label}
-                onClick={() => openSection(item.id)}
+                item={item}
+                mode={mode}
+                onSelect={() => openSection(item.id)}
               />
             ))}
             {mode !== "client" ? (
               <AccountMenuRow
                 icon={LogOut}
-                label="Déconnexion"
+                label={t("logout")}
                 danger
                 onClick={s.handleLogout}
               />
@@ -98,11 +112,9 @@ export function SettingsHub({
               className="inline-flex items-center gap-2 text-sm font-medium text-burgundy"
             >
               <ArrowLeft className="h-4 w-4" />
-              Paramètres
+              {t("title")}
             </button>
-            <h2 className="font-serif text-xl text-charcoal">
-              {settingsSectionTitle(s.activeSection, mode)}
-            </h2>
+            <h2 className="font-serif text-xl text-charcoal">{sectionTitle}</h2>
             <div className="rounded-2xl border border-charcoal/10 bg-white p-5">
               <SettingsSectionContent section={s.activeSection} s={s} mode={mode} bare />
             </div>
@@ -117,10 +129,8 @@ export function SettingsHub({
         ))}
         {mode !== "client" ? (
           <div className="rounded-2xl border border-charcoal/10 bg-white p-5">
-            <p className="text-sm font-medium text-charcoal">Session</p>
-            <p className="mt-1 text-sm text-charcoal/60">
-              Fermer votre session sur cet appareil.
-            </p>
+            <p className="text-sm font-medium text-charcoal">{t("session")}</p>
+            <p className="mt-1 text-sm text-charcoal/60">{t("sessionDescription")}</p>
             <Button
               type="button"
               variant="outline"
@@ -128,7 +138,7 @@ export function SettingsHub({
               onClick={s.handleLogout}
             >
               <LogOut className="mr-2 h-4 w-4" />
-              Déconnexion
+              {t("logout")}
             </Button>
           </div>
         ) : null}

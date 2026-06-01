@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CategoryPills } from "@/components/products/CategoryPills";
@@ -23,6 +24,8 @@ export function ProductsCatalog({
   initialRegions,
   initialCertifications,
 }: ProductsCatalogProps) {
+  const t = useTranslations("products.catalog");
+  const tCommon = useTranslations("common");
   const searchParams = useSearchParams();
   const [products, setProducts] = useState<Produit[]>([]);
   const [loading, setLoading] = useState(true);
@@ -84,19 +87,9 @@ export function ProductsCatalog({
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted">
-          Nos Produits
-        </p>
-        <h1 className="font-serif text-3xl font-bold text-charcoal md:text-4xl">
-          Catalogue du terroir
-        </h1>
+        <p className="text-xs font-semibold uppercase tracking-widest text-muted">{t("eyebrow")}</p>
+        <h1 className="font-serif text-3xl font-bold text-charcoal md:text-4xl">{t("title")}</h1>
       </header>
-
-      <CategoryPills
-        categories={initialCategories}
-        selectedId={filters.categorieId}
-        onSelect={(id) => setFilters((f) => ({ ...f, categorieId: id }))}
-      />
 
       <ProductFilters
         filters={filters}
@@ -106,10 +99,16 @@ export function ProductsCatalog({
         certifications={initialCertifications}
       />
 
+      <CategoryPills
+        categories={initialCategories}
+        selectedId={filters.categorieId}
+        onSelect={(id) => setFilters((f) => ({ ...f, categorieId: id }))}
+      />
+
       {loading ? (
-        <p className="py-12 text-center text-charcoal/60">Chargement du catalogue…</p>
+        <p className="py-12 text-center text-charcoal/60">{tCommon("loadingCatalog")}</p>
       ) : filtered.length === 0 ? (
-        <p className="py-12 text-center text-charcoal/60">Aucun produit trouvé.</p>
+        <p className="py-12 text-center text-charcoal/60">{t("empty")}</p>
       ) : (
         <div className="space-y-4">
           {filtered.map((p) => (

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { BarChart3, Eye, MessageSquare, Package, Star } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { DashboardSection } from "@/components/dashboard/DashboardSection";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -9,10 +10,14 @@ import { useCoopDashboard } from "@/contexts/coop-dashboard-context";
 import { formatPrice, productRatingStats } from "@/lib/utils";
 
 export function CoopAnalyticsPanel() {
+  const t = useTranslations("coop.analytics");
+  const tOverview = useTranslations("coop.overview");
+  const tNav = useTranslations("coop.nav");
+  const tCommon = useTranslations("common");
   const { products, reviews, ready } = useCoopDashboard();
 
   if (!ready) {
-    return <p className="py-12 text-center text-charcoal/50">Chargement des statistiques…</p>;
+    return <p className="py-12 text-center text-charcoal/50">{tCommon("loadingStats")}</p>;
   }
 
   const totalViews = products.reduce((s, p) => s + (p.viewsCount ?? 0), 0);
@@ -41,51 +46,42 @@ export function CoopAnalyticsPanel() {
 
   return (
     <div className="space-y-8">
-      <PageHeader
-        title="Analytique"
-        description="Indicateurs réels issus de votre catalogue et des avis clients approuvés."
-      />
+      <PageHeader title={t("title")} description={t("desc")} />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        <StatCard title="Produits" value={products.length} icon={Package} />
+        <StatCard title={tOverview("statsProducts")} value={products.length} icon={Package} />
+        <StatCard title={t("views")} value={totalViews} icon={Eye} accent="gold" />
         <StatCard
-          title="Vues fiches"
-          value={totalViews}
-          icon={Eye}
-          accent="gold"
-        />
-        <StatCard
-          title="Avis clients"
+          title={t("clientReviews")}
           value={totalReviews}
-          subtitle={globalAvg !== "—" ? `Moy. ${globalAvg} ★` : undefined}
+          subtitle={
+            globalAvg !== "—" ? tOverview("statsAvgNote", { avg: globalAvg }) : undefined
+          }
           icon={MessageSquare}
           accent="sage"
         />
         <StatCard
-          title="Commentaires"
+          title={t("comments")}
           value={reviews.filter((r) => r.commentaire?.trim()).length}
-          subtitle="Avec texte"
+          subtitle={t("commentsSubtitle")}
           icon={BarChart3}
           accent="burgundy"
         />
       </div>
 
-      <DashboardSection
-        title="Performance par produit"
-        description="Notes, avis et vues — synchronisé avec le site public"
-      >
+      <DashboardSection title={t("performance")} description={t("performanceDesc")}>
         {byProduct.length === 0 ? (
-          <p className="text-charcoal/60">Aucun produit publié.</p>
+          <p className="text-charcoal/60">{t("noProducts")}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[32rem] text-left text-sm">
               <thead>
                 <tr className="border-b border-charcoal/10 text-xs font-semibold uppercase tracking-wider text-charcoal/50">
-                  <th className="py-3 pr-4">Produit</th>
-                  <th className="py-3 pr-4">Prix</th>
-                  <th className="py-3 pr-4">Note</th>
-                  <th className="py-3 pr-4">Avis</th>
-                  <th className="py-3">Vues</th>
+                  <th className="py-3 pr-4">{t("tableProduct")}</th>
+                  <th className="py-3 pr-4">{t("tablePrice")}</th>
+                  <th className="py-3 pr-4">{t("tableRating")}</th>
+                  <th className="py-3 pr-4">{t("tableReviews")}</th>
+                  <th className="py-3">{t("tableViews")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -121,7 +117,7 @@ export function CoopAnalyticsPanel() {
       </DashboardSection>
 
       {topRated.length > 0 ? (
-        <DashboardSection title="Produits les mieux notés">
+        <DashboardSection title={t("topRated")}>
           <ul className="space-y-2">
             {topRated.map((p) => (
               <li
@@ -135,7 +131,7 @@ export function CoopAnalyticsPanel() {
                   {p.nom}
                 </Link>
                 <span className="shrink-0 text-sm text-charcoal/70">
-                  ★ {p.average} · {p.count} avis
+                  ★ {p.average} · {p.count} {tNav("reviewsShort").toLowerCase()}
                 </span>
               </li>
             ))}

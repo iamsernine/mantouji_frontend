@@ -3,6 +3,7 @@
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 const Sheet = DialogPrimitive.Root;
@@ -47,8 +48,9 @@ const SheetContent = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Content>,
   SheetContentProps
 >(({ className, children, side = "bottom", showHandle, ...props }, ref) => {
-  const handleVisible =
-    showHandle ?? (side === "bottom" || side === "responsive");
+    const t = useTranslations("common");
+    const handleVisible =
+      showHandle ?? (side === "bottom" || side === "responsive");
 
   return (
     <SheetPortal>
@@ -74,7 +76,7 @@ const SheetContent = React.forwardRef<
         {children}
         <DialogPrimitive.Close className="absolute right-4 top-4 rounded-full p-2 hover:bg-sand">
           <X className="h-5 w-5" />
-          <span className="sr-only">Fermer</span>
+          <span className="sr-only">{t("sheetClose")}</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
     </SheetPortal>

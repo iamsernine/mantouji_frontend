@@ -1,34 +1,20 @@
 "use client";
 
 import { motion, useInView } from "motion/react";
+import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
-const trustItems = [
-  {
-    title: "Produits certifiés",
-    description:
-      "Une authenticité garantie, respectant les normes de qualité les plus strictes du terroir.",
-  },
-  {
-    title: "Coopératives locales",
-    description:
-      "Un réseau d'artisans dévoués, préservant un savoir-faire ancestral avec passion.",
-  },
-  {
-    title: "Contact direct WhatsApp",
-    description:
-      "Aucun intermédiaire. Un lien humain et transparent entre vous et la coopérative.",
-  },
-  {
-    title: "Traçabilité totale",
-    description:
-      "Découvrez l'origine exacte, la région, et les mains derrière chaque création.",
-  },
-];
-
 export function TrustSection() {
+  const t = useTranslations("home.trust");
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, margin: "-20%" });
+
+  const trustItems = [
+    { title: t("certifiedTitle"), description: t("certifiedDesc") },
+    { title: t("coopsTitle"), description: t("coopsDesc") },
+    { title: t("whatsappTitle"), description: t("whatsappDesc") },
+    { title: t("traceabilityTitle"), description: t("traceabilityDesc") },
+  ];
 
   return (
     <section ref={containerRef} className="bg-sand/30 py-24 lg:py-32">
@@ -41,12 +27,9 @@ export function TrustSection() {
             className="lg:w-1/3"
           >
             <h2 className="font-serif text-3xl leading-tight text-burgundy md:text-4xl">
-              L&apos;essence même de notre engagement.
+              {t("title")}
             </h2>
-            <p className="mt-6 text-lg font-light text-charcoal/70">
-              Mantouji n&apos;est pas une simple plateforme. C&apos;est une promesse faite aux
-              artisans et à vous.
-            </p>
+            <p className="mt-6 text-lg font-light text-charcoal/70">{t("subtitle")}</p>
           </motion.div>
 
           <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:w-2/3 lg:gap-16">

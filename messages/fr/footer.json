@@ -1,0 +1,36 @@
+{
+  "tagline": "Vitrine des terroirs du Maroc — produits authentiques et coopératives de confiance.",
+  "columns": {
+    "explorer": {
+      "title": "Explorer",
+      "produits": "Produits",
+      "cooperatives": "Coopératives",
+      "regions": "Régions",
+      "onssa": "ONSSA — Filières"
+    },
+    "mantouji": {
+      "title": "Mantouji",
+      "histoire": "Notre histoire",
+      "recherche": "Recherche",
+      "compte": "Mon compte"
+    },
+    "aide": {
+      "title": "Aide",
+      "centre": "Centre d'aide",
+      "contact": "Contact",
+      "whatsapp": "WhatsApp"
+    },
+    "legal": {
+      "title": "Légal",
+      "mentions": "Mentions légales",
+      "confidentialite": "Confidentialité",
+      "conditions": "Conditions d'utilisation",
+      "cookies": "Cookies"
+    }
+  },
+  "homeCta": {
+    "eyebrow": "Prêt à goûter l'authenticité ?",
+    "title": "Passez commande directement sans intermédiaire.",
+    "whatsapp": "Contacter sur WhatsApp"
+  }
+}

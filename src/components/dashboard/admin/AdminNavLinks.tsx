@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { listPendingCooperatives } from "@/lib/api";
-import { adminNavItems } from "./admin-nav";
+import { useAdminNavItems } from "./admin-nav";
 
 export function AdminNavLinks({
   onNavigate,
@@ -16,6 +16,7 @@ export function AdminNavLinks({
 }) {
   const pathname = usePathname();
   const [pendingCount, setPendingCount] = useState(0);
+  const adminNavItems = useAdminNavItems();
 
   useEffect(() => {
     listPendingCooperatives()

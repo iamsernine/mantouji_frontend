@@ -6,7 +6,11 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { fetchCoopUnreadNotificationsCount } from "@/lib/coop-notifications-api";
 import { useCoopDashboard } from "@/contexts/coop-dashboard-context";
-import { coopNavItems, coopStorefrontHref, coopStorefrontNavItem } from "./coop-nav";
+import {
+  coopStorefrontHref,
+  useCoopNavItems,
+  useCoopStorefrontNavItem,
+} from "./coop-nav";
 
 export function CoopNavLinks({
   onNavigate,
@@ -18,6 +22,8 @@ export function CoopNavLinks({
   const pathname = usePathname();
   const { coopId, cooperative } = useCoopDashboard();
   const [unread, setUnread] = useState(0);
+  const coopNavItems = useCoopNavItems();
+  const storefrontNavItem = useCoopStorefrontNavItem();
 
   useEffect(() => {
     void fetchCoopUnreadNotificationsCount().then(setUnread);
@@ -29,6 +35,7 @@ export function CoopNavLinks({
       : pathname === href || pathname.startsWith(`${href}/`);
 
   const storefrontHref = coopStorefrontHref(cooperative?.id ?? coopId);
+  const StorefrontIcon = storefrontNavItem.icon;
 
   return (
     <nav className="flex flex-col gap-1">
@@ -67,8 +74,8 @@ export function CoopNavLinks({
             onClick={onNavigate}
             className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm text-charcoal/70 hover:bg-sand/80 hover:text-charcoal"
           >
-            <coopStorefrontNavItem.icon className="h-5 w-5 shrink-0 stroke-[1.25]" />
-            <span>{coopStorefrontNavItem.label}</span>
+            <StorefrontIcon className="h-5 w-5 shrink-0 stroke-[1.25]" />
+            <span>{storefrontNavItem.label}</span>
           </Link>
         </>
       )}

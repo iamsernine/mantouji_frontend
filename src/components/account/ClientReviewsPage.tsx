@@ -2,15 +2,20 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ArrowLeft } from "lucide-react";
 import { DashboardSection } from "@/components/dashboard/DashboardSection";
 import { deleteMyReview, getMyReviews, updateMyReview, type MyReview } from "@/lib/api";
-import { ApiRequestError } from "@/lib/api-client";
+import { useApiErrorMessage } from "@/lib/i18n/api-error";
 import { Button } from "@/components/ui/button";
 import { useTopNotification } from "@/components/ui/top-notification";
 import { cn } from "@/lib/utils";
 
 export function ClientReviewsPage() {
+  const t = useTranslations("account.reviews");
+  const tAccount = useTranslations("account");
+  const tCommon = useTranslations("common");
+  const getApiError = useApiErrorMessage();
   const top = useTopNotification();
   const [reviews, setReviews] = useState<MyReview[]>([]);
   const [loading, setLoading] = useState(true);
@@ -36,19 +41,15 @@ export function ClientReviewsPage() {
   }, [load]);
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm("Supprimer cet avis ?")) return;
+    if (!window.confirm(t("confirmDelete"))) return;
     setBusy(true);
     try {
       await deleteMyReview(id);
       setReviews((prev) => prev.filter((r) => r.id !== id));
       if (editing?.id === id) setEditing(null);
-      top.show({ variant: "success", title: "Avis supprimé" });
+      top.show({ variant: "success", title: t("toastDeleted") });
     } catch (err) {
-      top.show({
-        variant: "error",
-        title: "Erreur",
-        description: err instanceof ApiRequestError ? err.message : undefined,
-      });
+      top.show({ variant: "error", title: t("toastError"), description: getApiError(err) });
     } finally {
       setBusy(false);
     }
@@ -65,13 +66,9 @@ export function ClientReviewsPage() {
       });
       await load();
       setEditing(null);
-      top.show({ variant: "success", title: "Avis modifié" });
+      top.show({ variant: "success", title: t("toastUpdated") });
     } catch (err) {
-      top.show({
-        variant: "error",
-        title: "Erreur",
-        description: err instanceof ApiRequestError ? err.message : undefined,
-      });
+      top.show({ variant: "error", title: t("toastError"), description: getApiError(err) });
     } finally {
       setBusy(false);
     }
@@ -84,20 +81,17 @@ export function ClientReviewsPage() {
         className="inline-flex items-center gap-2 text-sm font-medium text-burgundy"
       >
         <ArrowLeft className="h-4 w-4" />
-        Mon compte
+        {tAccount("title")}
       </Link>
 
-      <DashboardSection
-        title="Mes avis"
-        description="Modifiez ou supprimez vos notes et commentaires sur les produits."
-      >
+      <DashboardSection title={t("title")} description={t("desc")}>
         {loading ? (
-          <p className="text-sm text-charcoal/55">Chargement…</p>
+          <p className="text-sm text-charcoal/55">{tCommon("loading")}</p>
         ) : reviews.length === 0 ? (
           <p className="text-sm text-charcoal/55">
-            Vous n’avez pas encore publié d’avis.{" "}
+            {t("empty")}{" "}
             <Link href="/produits" className="text-burgundy hover:underline">
-              Parcourir le catalogue
+              {t("browse")}
             </Link>
           </p>
         ) : editing ? (
@@ -128,10 +122,10 @@ export function ClientReviewsPage() {
             />
             <div className="flex gap-2">
               <Button type="submit" disabled={busy}>
-                Enregistrer
+                {tCommon("save")}
               </Button>
               <Button type="button" variant="ghost" onClick={() => setEditing(null)}>
-                Annuler
+                {tCommon("cancel")}
               </Button>
             </div>
           </form>
@@ -144,7 +138,7 @@ export function ClientReviewsPage() {
                 </Link>
                 <p className="mt-1 text-xs text-charcoal/55">
                   {"★".repeat(r.note)}
-                  {!r.isApproved ? " · En attente" : ""}
+                  {!r.isApproved ? ` · ${t("pending")}` : ""}
                 </p>
                 {r.commentaire ? (
                   <p className="mt-2 text-sm text-charcoal/75">{r.commentaire}</p>
@@ -161,7 +155,7 @@ export function ClientReviewsPage() {
                       setEditComment(r.commentaire ?? "");
                     }}
                   >
-                    Modifier
+                    {tAccount("edit")}
                   </Button>
                   <Button
                     type="button"
@@ -171,7 +165,7 @@ export function ClientReviewsPage() {
                     disabled={busy}
                     onClick={() => void handleDelete(r.id)}
                   >
-                    Supprimer
+                    {tCommon("delete")}
                   </Button>
                 </div>
               </li>

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { useAuth } from "@/contexts/auth-context";
 import { roleFromStored } from "@/lib/auth";
 import type { Role } from "@/types/api";
@@ -15,6 +16,7 @@ export function DashboardRoleGuard({
 }) {
   const router = useRouter();
   const { user, ready } = useAuth();
+  const t = useTranslations("common");
 
   useEffect(() => {
     if (!ready) return;
@@ -29,7 +31,7 @@ export function DashboardRoleGuard({
   }, [user, ready, allowedRole, router]);
 
   if (!ready || !user || roleFromStored(user.role) !== allowedRole) {
-    return <p className="py-12 text-center text-charcoal/60">Vérification de l&apos;accès…</p>;
+    return <p className="py-12 text-center text-charcoal/60">{t("checkingAccess")}</p>;
   }
 
   return <>{children}</>;

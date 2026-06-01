@@ -1,5 +1,8 @@
+"use client";
+
 import { MessageCircle } from "lucide-react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { generateWhatsAppLink } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
@@ -19,9 +22,14 @@ export function WhatsAppCTA({
   className,
   sticky = false,
   size = "default",
-  label = "Contacter via WhatsApp",
+  label,
 }: WhatsAppCTAProps) {
-  const href = generateWhatsAppLink(phone, productName);
+  const t = useTranslations("whatsapp");
+  const message = productName
+    ? t("messageProduct", { productName })
+    : t("messageGeneric");
+  const href = generateWhatsAppLink(phone, productName, message);
+  const displayLabel = label ?? (productName ? t("ctaCoop") : t("ctaDefault"));
 
   return (
     <div
@@ -39,7 +47,7 @@ export function WhatsAppCTA({
       >
         <Link href={href} target="_blank" rel="noopener noreferrer">
           <MessageCircle className="h-5 w-5" />
-          {label}
+          {displayLabel}
         </Link>
       </Button>
     </div>

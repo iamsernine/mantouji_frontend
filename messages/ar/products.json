@@ -1,0 +1,110 @@
+{
+  "catalog": {
+    "eyebrow": "منتجاتنا",
+    "title": "كتالوج التراب",
+    "empty": "لم يُعثر على منتج."
+  },
+  "filters": {
+    "title": "المرشحات",
+    "sheetTitle": "تصفية المنتجات",
+    "search": "بحث",
+    "searchPlaceholder": "اسم المنتج…",
+    "region": "الجهة",
+    "allRegions": "جميع الجهات",
+    "category": "الفئة",
+    "allCategories": "جميع الفئات",
+    "certification": "الاعتماد",
+    "priceMax": "أقصى سعر: {amount} درهم",
+    "availability": "التوفر",
+    "reset": "إعادة تعيين المرشحات"
+  },
+  "availability": {
+    "inStock": "متوفر",
+    "limited": "مخزون محدود",
+    "out": "نفاد",
+    "available": "متاح"
+  },
+  "card": {
+    "view": "عرض البطاقة",
+    "details": "التفاصيل ←"
+  },
+  "showcase": {
+    "trustDefault": "منتج من التراب المغربي، من تعاونية شريكة.",
+    "trustOrigin": "أصل ترابي وإنتاج حرفي",
+    "trustDirect": "تواصل مباشر مع التعاونية المنتجة",
+    "trustCerts": "شهادات وعلامات جودة معروضة",
+    "certsTitle": "الشهادات والعلامات",
+    "badgeTerroir": "تراب مغربي",
+    "labelsPending": "علامات قيد النشر",
+    "infoTitle": "معلومات المنتج",
+    "fields": {
+      "category": "الفئة",
+      "origin": "الأصل",
+      "composition": "التركيبة",
+      "availability": "التوفر",
+      "producer": "المنتج"
+    },
+    "whatsappLabel": "التواصل مع التعاونية عبر واتساب",
+    "whatsappHint": "رد مباشر من المنتج — دون وسيط",
+    "coopLabel": "التعاونية"
+  },
+  "reviews": {
+    "title": "آراء العملاء",
+    "previewTitle": "ما يقوله العملاء",
+    "previewEmpty": "لا تعليقات حالياً. رأيكم يساعد المجتمع.",
+    "previewFirst": "كن أول مُقيّم",
+    "previewAll": "جميع الآراء ({count})",
+    "empty": "لا آراء بعد. كونوا أول من يشارك تجربته.",
+    "rate": "قيّم هذا المنتج",
+    "leave": "اترك تقييماً",
+    "noComment": "بدون تعليق.",
+    "avgAria": "المعدل",
+    "avgAriaDetailed": "المعدل {avg} من 5"
+  },
+  "composer": {
+    "title": "اترك تقييماً",
+    "subtitle": "تقييمكم يساعد عملاء آخرين على الاختيار.",
+    "commentLabel": "تعليق (اختياري)",
+    "placeholder": "شاركوا تجربتكم…",
+    "publish": "نشر",
+    "gateLoading": "جارٍ التحميل…",
+    "gateLogin": "سجّلوا الدخول لترك تقييم.",
+    "gateRole": "العملاء فقط يمكنهم التقييم.",
+    "gateVerify": "أكّدوا بريدكم لترك تقييم.",
+    "footerVerify": "يجب تسجيل الدخول وتأكيد البريد.",
+    "resend": "إعادة إرسال بريد التأكيد",
+    "starAria": "{n} نجمة/نجوم",
+    "toast": {
+      "loginRequired": "تسجيل الدخول مطلوب",
+      "loginDesc": "سجّلوا الدخول للتقييم والتعليق.",
+      "clientsOnly": "للعملاء فقط",
+      "clientsOnlyDesc": "حسابات العملاء فقط يمكنها التعليق أو التقييم.",
+      "unverified": "البريد غير مؤكد",
+      "unverifiedDesc": "يُرجى تأكيد البريد للتعليق أو التقييم.",
+      "missingRating": "التقييم مفقود",
+      "missingRatingDesc": "اختروا تقييماً من 1 إلى 5 نجوم.",
+      "thanks": "شكراً لتقييمكم",
+      "published": "نُشر تقييمكم وتعليقكم.",
+      "session": "انتهت الجلسة",
+      "sessionDesc": "سجّلوا الدخول مجدداً لترك تقييم.",
+      "forbidden": "إجراء غير مسموح",
+      "forbiddenDesc": "يجب تأكيد الحساب للتعليق أو التقييم.",
+      "fail": "تعذّر إرسال التقييم",
+      "unexpected": "خطأ غير متوقع",
+      "retry": "يُرجى المحاولة بعد قليل."
+    }
+  },
+  "fallbackName": "منتج",
+  "gallery": {
+    "defaultAlt": "منتج",
+    "carouselAria": "صور {name}",
+    "prev": "الصورة السابقة",
+    "next": "الصورة التالية",
+    "view": "عرض الصورة {n}",
+    "thumb": "الصورة {n}"
+  },
+  "categoryPills": {
+    "all": "الكل",
+    "allCount": "الكل ({count})"
+  }
+}

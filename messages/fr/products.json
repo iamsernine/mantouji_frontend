@@ -1,0 +1,120 @@
+{
+  "catalog": {
+    "eyebrow": "Nos Produits",
+    "title": "Catalogue du terroir",
+    "empty": "Aucun produit trouvé."
+  },
+  "filters": {
+    "title": "Filtres",
+    "sheetTitle": "Filtrer les produits",
+    "search": "Recherche",
+    "searchPlaceholder": "Nom du produit…",
+    "region": "Région",
+    "allRegions": "Toutes les régions",
+    "category": "Catégorie",
+    "allCategories": "Toutes les catégories",
+    "certification": "Certification",
+    "priceMax": "Prix max : {amount} MAD",
+    "availability": "Disponibilité",
+    "reset": "Réinitialiser les filtres"
+  },
+  "availability": {
+    "inStock": "En stock",
+    "limited": "Stock limité",
+    "out": "Rupture",
+    "available": "Disponible"
+  },
+  "card": {
+    "view": "Voir la fiche",
+    "details": "Détails →"
+  },
+  "showcase": {
+    "trustDefault": "Produit du terroir marocain, sélectionné auprès d'une coopérative partenaire.",
+    "trustOrigin": "Origine terroir et production artisanale",
+    "trustDirect": "Contact direct avec la coopérative productrice",
+    "trustCerts": "Certifications et labels de qualité affichés",
+    "certsTitle": "Certifications & labels",
+    "badgeTerroir": "Terroir marocain",
+    "labelsPending": "Labels en cours de publication",
+    "infoTitle": "Informations produit",
+    "fields": {
+      "category": "Catégorie",
+      "origin": "Origine",
+      "composition": "Composition",
+      "availability": "Disponibilité",
+      "producer": "Producteur"
+    },
+    "whatsappLabel": "Contacter la coopérative sur WhatsApp",
+    "whatsappHint": "Réponse directe du producteur — sans intermédiaire",
+    "coopLabel": "Coopérative",
+    "partnerBadge": "Partenaire vérifié"
+  },
+  "reviews": {
+    "title": "Avis clients",
+    "previewTitle": "Ce que disent les clients",
+    "previewEmpty": "Aucun commentaire pour le moment. Votre retour aide la communauté.",
+    "previewFirst": "Laisser le premier avis",
+    "previewAll": "Tous les avis ({count})",
+    "empty": "Aucun avis pour le moment. Soyez le premier à partager votre expérience.",
+    "rate": "Noter ce produit",
+    "leave": "Laisser un avis",
+    "noComment": "Aucun commentaire.",
+    "avgAria": "Note moyenne",
+    "avgAriaDetailed": "Note moyenne {avg} sur 5",
+    "noneYet": "Pas encore d'avis",
+    "count": "{count} avis client",
+    "countPlural": "{count} avis clients",
+    "readReviews": "Lire les avis",
+    "beFirst": "Soyez le premier à noter"
+  },
+  "composer": {
+    "title": "Laisser un avis",
+    "subtitle": "Votre note aide d'autres clients à choisir.",
+    "commentLabel": "Commentaire (optionnel)",
+    "placeholder": "Partagez votre expérience…",
+    "publish": "Publier",
+    "gateLoading": "Chargement…",
+    "gateLogin": "Connectez-vous pour laisser un avis.",
+    "gateRole": "Seuls les clients peuvent laisser un avis.",
+    "gateVerify": "Vérifiez votre email pour laisser un avis.",
+    "footerVerify": "Vous devez être connecté et avoir vérifié votre email.",
+    "resend": "Renvoyer l'email de confirmation",
+    "starAria": "{n} étoile(s)",
+    "toast": {
+      "loginRequired": "Connexion requise",
+      "loginDesc": "Connectez-vous pour noter et commenter ce produit.",
+      "clientsOnly": "Accès réservé aux clients",
+      "clientsOnlyDesc": "Seuls les comptes client peuvent commenter ou noter un produit.",
+      "unverified": "Email non vérifié",
+      "unverifiedDesc": "Veuillez vérifier votre email pour pouvoir commenter ou noter un produit.",
+      "missingRating": "Note manquante",
+      "missingRatingDesc": "Choisissez une note entre 1 et 5 étoiles.",
+      "thanks": "Merci pour votre avis",
+      "published": "Votre note et votre commentaire ont été publiés.",
+      "session": "Session expirée",
+      "sessionDesc": "Veuillez vous reconnecter pour laisser un avis.",
+      "forbidden": "Action non autorisée",
+      "forbiddenDesc": "Votre compte doit être vérifié pour commenter ou noter un produit.",
+      "fail": "Impossible d'envoyer l'avis",
+      "unexpected": "Erreur inattendue",
+      "retry": "Veuillez réessayer dans quelques instants.",
+      "loginAction": "Se connecter",
+      "resendAction": "Renvoyer l'email"
+    },
+    "publishing": "Envoi…"
+  },
+  "fallbackName": "Produit",
+  "gallery": {
+    "defaultAlt": "Produit",
+    "carouselAria": "Photos de {name}",
+    "prev": "Image précédente",
+    "next": "Image suivante",
+    "view": "Voir image {n}",
+    "thumb": "Image {n}",
+    "swipeHint": "Balayez ou utilisez les flèches pour voir les photos"
+  },
+  "categoryPills": {
+    "all": "Tous",
+    "allCount": "Tous ({count})"
+  }
+}

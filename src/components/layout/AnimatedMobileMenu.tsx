@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { mobileMenuItemVariants } from "@/lib/mobile-menu-motion";
+import { useTranslations } from "next-intl";
+import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { cn } from "@/lib/utils";
 
 export type AnimatedMobileMenuLink = {
@@ -37,11 +39,12 @@ export function AnimatedMobileMenu({
   className,
 }: Props) {
   const pathname = usePathname();
+  const t = useTranslations("nav");
   const itemVariants = mobileMenuItemVariants(links.length);
 
   return (
     <nav
-      aria-label="Navigation"
+      aria-label={t("aria.navigation")}
       className={cn(
         "flex flex-col gap-0",
         overlay
@@ -87,6 +90,16 @@ export function AnimatedMobileMenu({
               </motion.div>
             );
           })}
+        {open ? (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            className="pointer-events-auto flex w-full justify-center border-t border-charcoal/10 bg-cream/95 px-6 py-4 backdrop-blur-md"
+          >
+            <LanguageSwitcher variant="settings" className="max-w-xs" />
+          </motion.div>
+        ) : null}
       </AnimatePresence>
     </nav>
   );

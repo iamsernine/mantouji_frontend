@@ -1,6 +1,7 @@
 "use client";
 
 import { FileText } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { formatFileSize } from "@/lib/coop-proof-upload";
 
@@ -20,12 +21,10 @@ export function ProofDocumentsList({
   documents: ProofDocumentPreview[];
   compact?: boolean;
 }) {
+  const t = useTranslations("admin.review");
+
   if (!documents?.length) {
-    return (
-      <p className="text-sm text-charcoal/50">
-        Aucun document joint (dossier antérieur à la mise à jour).
-      </p>
-    );
+    return <p className="text-sm text-charcoal/50">{t("proofsEmpty")}</p>;
   }
 
   const isImage = (mime: string) => mime.startsWith("image/");
@@ -34,10 +33,7 @@ export function ProofDocumentsList({
   return (
     <ul className={compact ? "space-y-3" : "grid gap-4 lg:grid-cols-2"}>
       {documents.map((doc) => (
-        <li
-          key={doc.id}
-          className="border border-charcoal/10 bg-white p-3"
-        >
+        <li key={doc.id} className="border border-charcoal/10 bg-white p-3">
           <div className="mb-3 flex items-start gap-3">
             <FileText className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
             <div className="min-w-0 flex-1">
@@ -56,26 +52,22 @@ export function ProofDocumentsList({
           >
             {doc.url ? (
               isImage(doc.mimeType) ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={doc.url}
-                alt={doc.label}
-                className="h-full w-full object-contain bg-white"
-              />
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={doc.url}
+                  alt={doc.label}
+                  className="h-full w-full bg-white object-contain"
+                />
               ) : isPdf(doc.mimeType) ? (
-              <iframe
-                src={doc.url}
-                title={doc.label}
-                className="h-full w-full bg-white"
-              />
+                <iframe src={doc.url} title={doc.label} className="h-full w-full bg-white" />
               ) : (
                 <div className="flex h-full items-center justify-center px-4 text-xs text-charcoal/60">
-                  Aperçu indisponible pour ce format.
+                  {t("previewFormatUnavailable")}
                 </div>
               )
             ) : (
               <div className="flex h-full items-center justify-center px-4 text-xs text-charcoal/60">
-                Aperçu indisponible.
+                {t("previewUnavailable")}
               </div>
             )}
           </div>

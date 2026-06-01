@@ -1,0 +1,21 @@
+{
+  "explore": "Produits",
+  "home": "Accueil",
+  "cooperatives": "Coopératives",
+  "favorites": "Favoris",
+  "regions": "Régions",
+  "myAccount": "Mon compte",
+  "account": "Compte",
+  "aria": {
+    "home": "Mantouji — accueil",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "navigation": "Navigation"
+  },
+  "search": {
+    "open": "Ouvrir la recherche",
+    "close": "Fermer la recherche",
+    "label": "Rechercher un produit",
+    "placeholder": "Dattes, argan, miel…"
+  }
+}

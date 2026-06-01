@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 type TopNotice = {
@@ -39,6 +40,7 @@ function variantClasses(variant: TopNotice["variant"]) {
 }
 
 export function TopNotificationProvider({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("common");
   const [current, setCurrent] = useState<TopNotice | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -96,7 +98,7 @@ export function TopNotificationProvider({ children }: { children: React.ReactNod
                   className="rounded-xl px-2 py-1 text-xs font-semibold uppercase tracking-wider text-charcoal/70 hover:text-charcoal"
                   onClick={() => setCurrent(null)}
                 >
-                  Fermer
+                  {t("close")}
                 </button>
               </div>
             </div>

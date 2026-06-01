@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { RegistrationReviewSheet } from "@/components/dashboard/admin/RegistrationReviewSheet";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,6 +22,7 @@ type PendingReq = {
 };
 
 export function CoopRegistrationPendingTable() {
+  const t = useTranslations("admin");
   const [items, setItems] = useState<PendingReq[]>([]);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<{ id: string } | null>(null);
@@ -43,15 +45,15 @@ export function CoopRegistrationPendingTable() {
   };
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, []);
 
   if (loading) {
-    return <p className="text-sm text-charcoal/60">Chargement…</p>;
+    return <p className="text-sm text-charcoal/60">{t("registrations.loading")}</p>;
   }
 
   if (!items.length) {
-    return <p className="text-sm text-charcoal/60">Aucune demande en attente.</p>;
+    return <p className="text-sm text-charcoal/60">{t("registrations.empty")}</p>;
   }
 
   return (
@@ -59,9 +61,9 @@ export function CoopRegistrationPendingTable() {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Coopérative</TableHead>
-            <TableHead>Email</TableHead>
-            <TableHead className="text-right">Action</TableHead>
+            <TableHead>{t("overview.tableCoop")}</TableHead>
+            <TableHead>{t("registrationsTable.email")}</TableHead>
+            <TableHead className="text-right">{t("registrationsTable.action")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -78,7 +80,7 @@ export function CoopRegistrationPendingTable() {
                     setSheetOpen(true);
                   }}
                 >
-                  Examiner
+                  {t("registrations.examine")}
                 </Button>
               </TableCell>
             </TableRow>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type { Categorie } from "@/types/product";
 
@@ -16,10 +17,12 @@ export function CategoryPills({
   onSelect,
   totalCount,
 }: CategoryPillsProps) {
+  const t = useTranslations("products.categoryPills");
+
   const pills = [
     ...(totalCount !== undefined
-      ? [{ id: "", label: `Tous (${totalCount})` }]
-      : [{ id: "", label: "Tous" }]),
+      ? [{ id: "", label: t("allCount", { count: totalCount }) }]
+      : [{ id: "", label: t("all") }]),
     ...categories.slice(0, 6).map((c) => ({ id: c.id, label: c.nom })),
   ];
 

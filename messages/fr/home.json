@@ -1,0 +1,41 @@
+{
+  "hero": {
+    "title": "Découvrez le terroir marocain,",
+    "titleAccent": "raconté par ses coopératives.",
+    "subtitle": "Au-delà du produit, une histoire d'origine, d'authenticité et de lien humain direct avec les artisans de notre terre.",
+    "ctaProducts": "Explorer les produits",
+    "ctaCoops": "Découvrir les coopératives",
+    "imageAlt": "Artisane marocaine du terroir"
+  },
+  "trust": {
+    "title": "L'essence même de notre engagement.",
+    "subtitle": "Mantouji n'est pas une simple plateforme. C'est une promesse faite aux artisans et à vous.",
+    "certifiedTitle": "Produits certifiés",
+    "certifiedDesc": "Une authenticité garantie, respectant les normes de qualité les plus strictes du terroir.",
+    "coopsTitle": "Coopératives locales",
+    "coopsDesc": "Un réseau d'artisans dévoués, préservant un savoir-faire ancestral avec passion.",
+    "whatsappTitle": "Contact direct WhatsApp",
+    "whatsappDesc": "Aucun intermédiaire. Un lien humain et transparent entre vous et la coopérative.",
+    "traceabilityTitle": "Traçabilité totale",
+    "traceabilityDesc": "Découvrez l'origine exacte, la région, et les mains derrière chaque création."
+  },
+  "story": {
+    "quote": "« Le client n'achète pas seulement un produit, il découvre une histoire. »",
+    "body": "Chaque goutte d'huile, chaque flacon de miel, chaque épice raconte le parcours d'hommes et de femmes liés à leur terre. Mantouji met en lumière ce lien entre le produit, la coopérative et le territoire.",
+    "imageAlt": "Artisan du terroir marocain"
+  },
+  "featuredProducts": {
+    "title": "Trésors du terroir.",
+    "subtitle": "Une sélection minutieuse des plus belles richesses que la nature marocaine nous offre.",
+    "viewAll": "Voir tout le catalogue",
+    "viewAllShort": "Voir tout"
+  },
+  "featuredCoops": {
+    "title": "Celles et ceux qui",
+    "titleAccent": "façonnent la terre.",
+    "body": "Derrière chaque goutte d'huile, chaque récolte, un savoir-faire ancestral du Maroc porté par des coopératives engagées.",
+    "statCoops": "Coopératives partenaires",
+    "statRegions": "Régions marocaines",
+    "link": "Voir toutes les coopératives"
+  }
+}

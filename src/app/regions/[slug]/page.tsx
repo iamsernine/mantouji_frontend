@@ -3,11 +3,12 @@ export const dynamic = "force-dynamic";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 import { CooperativeCard } from "@/components/cooperatives/CooperativeCard";
 import { RegionDetailHero } from "@/components/regions/RegionDetailHero";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { findRegionByCatalogName } from "@/data/catalog-regions";
-import { getRegionProfile } from "@/data/region-profiles";
+import { buildRegionProfile } from "@/data/region-profiles";
 import {
   getAdminRegionBySlug,
   getRegionSlug,
@@ -30,8 +31,9 @@ export default async function RegionDetailPage({
   const { slug } = await params;
   if (!isMoroccoRegionSlug(slug)) notFound();
 
+  const t = await getTranslations("regions");
   const adminRegion = getAdminRegionBySlug(slug)!;
-  const profile = getRegionProfile(adminRegion.mapCode);
+  const profile = buildRegionProfile(adminRegion.mapCode, t);
   const [{ data: regions }, cooperatives] = await Promise.all([
     getRegions(),
     getCooperativesByRegionSlug(slug),
@@ -47,21 +49,21 @@ export default async function RegionDetailPage({
         className="inline-flex items-center gap-2 text-sm text-charcoal/60 hover:text-burgundy"
       >
         <ArrowLeft className="h-4 w-4" />
-        Carte des régions
+        {t("detailBack")}
       </Link>
 
       <RegionDetailHero title={title} profile={profile} />
 
       <section className="space-y-6" aria-labelledby="region-coops-heading">
         <h2 id="region-coops-heading" className="font-serif text-2xl text-charcoal">
-          Coopératives
+          {t("detailCoopsTitle")}
         </h2>
 
         {cooperatives.length === 0 ? (
           <EmptyState
-            title="Pas encore de coopérative ici"
-            description="On ajoute les coopératives au fur et à mesure qu'elles rejoignent Mantouji."
-            actionLabel="Voir le catalogue"
+            title={t("detailEmptyTitle")}
+            description={t("detailEmptyDescription")}
+            actionLabel={t("detailEmptyAction")}
             actionHref="/produits"
           />
         ) : (
@@ -80,7 +82,7 @@ export default async function RegionDetailPage({
           href="/cooperatives"
           className="inline-flex items-center gap-2 text-sm font-medium text-burgundy"
         >
-          Toutes les coopératives
+          {t("detailAllCoops")}
           <ArrowRight className="h-4 w-4" />
         </Link>
       </div>

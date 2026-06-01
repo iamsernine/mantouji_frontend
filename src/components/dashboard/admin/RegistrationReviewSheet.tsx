@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { DashboardSection } from "@/components/dashboard/DashboardSection";
 import { StatusBadge } from "@/components/dashboard/StatusBadge";
@@ -19,7 +20,8 @@ import {
   adminRejectCoopRequest,
   getRegions,
 } from "@/lib/api";
-import { ApiRequestError } from "@/lib/api-client";
+import { useApiErrorMessage } from "@/lib/i18n/api-error";
+import { useFormat } from "@/lib/i18n/use-format";
 import type { CoopRegistrationRequest } from "@/types/coop-registration";
 import type { ProofDocumentPreview } from "@/components/dashboard/admin/ProofDocumentsList";
 
@@ -38,6 +40,10 @@ export function RegistrationReviewSheet({
   onOpenChange: (open: boolean) => void;
   onReviewed: () => void;
 }) {
+  const t = useTranslations("admin.review");
+  const tCommon = useTranslations("common");
+  const { formatDateTime } = useFormat();
+  const getApiError = useApiErrorMessage();
   const [rejectNote, setRejectNote] = useState("");
   const [showReject, setShowReject] = useState(false);
   const [regionNames, setRegionNames] = useState<Record<string, string>>({});
@@ -74,13 +80,7 @@ export function RegistrationReviewSheet({
       onOpenChange(false);
       onReviewed();
     } catch (err) {
-      setActionError(
-        err instanceof ApiRequestError
-          ? err.message
-          : err instanceof Error
-            ? err.message
-            : "Action impossible."
-      );
+      setActionError(getApiError(err));
     } finally {
       setBusy(null);
     }
@@ -91,7 +91,7 @@ export function RegistrationReviewSheet({
     setBusy("reject");
     try {
       if (!rejectNote.trim()) {
-        setActionError("Veuillez saisir un message de refus.");
+        setActionError(t("errorsRejectMessage"));
         return;
       }
       await adminRejectCoopRequest(requestId, rejectNote.trim());
@@ -100,81 +100,79 @@ export function RegistrationReviewSheet({
       onOpenChange(false);
       onReviewed();
     } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : "Action impossible."
-      );
+      setActionError(getApiError(err));
     } finally {
       setBusy(null);
     }
   };
 
+  const websiteSuffix = request.siteWeb ? ` · ${request.siteWeb}` : "";
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="responsive" className="overflow-y-auto">
         <SheetHeader>
-          <SheetTitle className="font-serif text-burgundy">
-            {request.nomCooperative}
-          </SheetTitle>
+          <SheetTitle className="font-serif text-burgundy">{request.nomCooperative}</SheetTitle>
           <div className="flex items-center gap-2 pt-1">
             <StatusBadge status={request.status} />
             <span className="text-xs text-charcoal/50">
-              {new Date(request.createdAt).toLocaleString("fr-FR")}
+              {formatDateTime(request.createdAt)}
             </span>
           </div>
         </SheetHeader>
 
         <div className="mt-6 space-y-6">
-          <DashboardSection title="Responsable">
+          <DashboardSection title={t("responsible")}>
             <dl className="space-y-2 text-sm">
               <div>
-                <dt className="text-charcoal/50">Nom</dt>
+                <dt className="text-charcoal/50">{t("fieldsName")}</dt>
                 <dd>
                   {request.contactPrenom} {request.contactNom}
                 </dd>
               </div>
               <div>
-                <dt className="text-charcoal/50">Email</dt>
+                <dt className="text-charcoal/50">{t("fieldsEmail")}</dt>
                 <dd>{request.contactEmail}</dd>
               </div>
               <div>
-                <dt className="text-charcoal/50">Téléphone</dt>
+                <dt className="text-charcoal/50">{t("fieldsPhone")}</dt>
                 <dd>{request.contactTelephone}</dd>
               </div>
             </dl>
           </DashboardSection>
 
-          <DashboardSection title="Coopérative">
+          <DashboardSection title={t("coop")}>
             <dl className="space-y-2 text-sm">
               <div>
-                <dt className="text-charcoal/50">Région</dt>
+                <dt className="text-charcoal/50">{t("fieldsRegion")}</dt>
                 <dd>{regionName(request.regionId)}</dd>
               </div>
               <div>
-                <dt className="text-charcoal/50">Description</dt>
+                <dt className="text-charcoal/50">{t("fieldsDescription")}</dt>
                 <dd className="text-charcoal/80">{request.description}</dd>
               </div>
               <div>
-                <dt className="text-charcoal/50">Histoire</dt>
+                <dt className="text-charcoal/50">{t("fieldsHistory")}</dt>
                 <dd className="italic text-charcoal/75">{request.histoire}</dd>
               </div>
               <div>
-                <dt className="text-charcoal/50">Contacts coop.</dt>
+                <dt className="text-charcoal/50">{t("fieldsContacts")}</dt>
                 <dd>
-                  Tél. {request.telephone} · WhatsApp {request.whatsapp}
-                  {request.siteWeb ? ` · ${request.siteWeb}` : ""}
+                  {t("contactsLine", {
+                    phone: request.telephone,
+                    whatsapp: request.whatsapp,
+                    website: websiteSuffix,
+                  })}
                 </dd>
               </div>
             </dl>
           </DashboardSection>
 
-          <DashboardSection
-            title="Pièces justificatives"
-            description="Vérifiez l'authenticité avant validation."
-          >
+          <DashboardSection title={t("proofsTitle")} description={t("proofsDesc")}>
             <ProofDocumentsList
               documents={(request.documents ?? []).map((d) => ({
                 id: String(d.id),
-                label: d.label ?? "Document",
+                label: d.label ?? tCommon("document"),
                 fileName: d.fileName,
                 mimeType: d.mimeType,
                 sizeBytes: d.sizeBytes,
@@ -193,9 +191,13 @@ export function RegistrationReviewSheet({
             <div className="space-y-3 border-t border-charcoal/10 pt-4">
               {!showReject ? (
                 <div className="flex flex-col gap-2">
-                  <Button type="button" onClick={() => void handleApprove()} disabled={busy === "approve" || busy === "reject"}>
+                  <Button
+                    type="button"
+                    onClick={() => void handleApprove()}
+                    disabled={busy === "approve" || busy === "reject"}
+                  >
                     <Check className="h-4 w-4" />
-                    {busy === "approve" ? "Approbation…" : "Approuver"}
+                    {busy === "approve" ? t("approving") : t("approve")}
                   </Button>
                   <Button
                     type="button"
@@ -204,20 +206,24 @@ export function RegistrationReviewSheet({
                     disabled={busy === "approve" || busy === "reject"}
                   >
                     <X className="h-4 w-4" />
-                    Refuser la demande
+                    {t("reject")}
                   </Button>
                 </div>
               ) : (
                 <div className="space-y-3 border border-burgundy/20 bg-sand/40 p-4">
-                  <p className="text-sm font-medium">Motif du refus (optionnel)</p>
+                  <p className="text-sm font-medium">{t("rejectReason")}</p>
                   <Input
                     value={rejectNote}
                     onChange={(e) => setRejectNote(e.target.value)}
-                    placeholder="Ex. documents illisibles ou incomplets"
+                    placeholder={t("rejectPlaceholder")}
                   />
                   <div className="flex flex-col gap-2 sm:flex-row">
-                    <Button type="button" onClick={() => void handleReject()} disabled={busy === "approve" || busy === "reject"}>
-                      {busy === "reject" ? "Refus…" : "Confirmer le refus"}
+                    <Button
+                      type="button"
+                      onClick={() => void handleReject()}
+                      disabled={busy === "approve" || busy === "reject"}
+                    >
+                      {busy === "reject" ? t("rejecting") : t("confirmReject")}
                     </Button>
                     <Button
                       type="button"
@@ -225,7 +231,7 @@ export function RegistrationReviewSheet({
                       onClick={() => setShowReject(false)}
                       disabled={busy === "approve" || busy === "reject"}
                     >
-                      Annuler
+                      {tCommon("cancel")}
                     </Button>
                   </div>
                 </div>
@@ -235,7 +241,7 @@ export function RegistrationReviewSheet({
 
           {request.adminNote && (
             <p className="text-sm text-charcoal/65">
-              <span className="font-medium">Note admin :</span> {request.adminNote}
+              <span className="font-medium">{t("adminNote")}</span> {request.adminNote}
             </p>
           )}
         </div>

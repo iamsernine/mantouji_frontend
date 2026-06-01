@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth-context";
 
@@ -17,6 +18,7 @@ export function DashboardSidebarFooter({
 }: DashboardSidebarFooterProps) {
   const router = useRouter();
   const { logout } = useAuth();
+  const t = useTranslations("coop.footer");
 
   const handleLogout = () => {
     logout();
@@ -35,7 +37,7 @@ export function DashboardSidebarFooter({
         href="/"
         className="block text-sm text-charcoal/60 underline-offset-2 hover:text-burgundy hover:underline"
       >
-        Retour au site public
+        {t("public")}
       </Link>
       <Button
         type="button"
@@ -45,7 +47,7 @@ export function DashboardSidebarFooter({
         onClick={handleLogout}
       >
         <LogOut className="mr-2 h-4 w-4" />
-        Déconnexion
+        {t("logout")}
       </Button>
     </div>
   );

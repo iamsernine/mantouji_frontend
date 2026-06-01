@@ -1,0 +1,22 @@
+{
+  "list": {
+    "title": "Nos Coopératives",
+    "description": "Découvrez les artisans passionnés qui façonnent le terroir marocain."
+  },
+  "detail": {
+    "productsTitle": "Produits de {name}",
+    "noProducts": "Aucun produit publié pour le moment.",
+    "back": "← Toutes les coopératives",
+    "quote": "« Chaque récolte porte la mémoire de notre terroir et le savoir-faire de nos membres. »",
+    "storyTitle": "Notre histoire",
+    "certsTitle": "Certifications"
+  },
+  "hero": {
+    "badge": "Artisanat marocain",
+    "bannerAlt": "Bannière {name}",
+    "fairTrade": "Commerce équitable",
+    "bio": "Bio",
+    "handmade": "Fait main"
+  },
+  "aboutCta": "Découvrir nos coopératives"
+}

@@ -1,7 +1,8 @@
 import type { LucideIcon } from "lucide-react";
-import { KeyRound, Mail, Trash2, User, UserCircle } from "lucide-react";
+import { Globe, KeyRound, Mail, Trash2, User, UserCircle } from "lucide-react";
 
 export type SettingsSectionId =
+  | "language"
   | "avatar"
   | "name"
   | "email"
@@ -16,6 +17,7 @@ export type SettingsNavItem = {
 
 /** Client personal account (photo, name, etc.) */
 export const settingsNavItems: SettingsNavItem[] = [
+  { id: "language", label: "Langue", icon: Globe },
   { id: "avatar", label: "Photo de profil", icon: UserCircle },
   { id: "name", label: "Nom complet", icon: User },
   { id: "email", label: "Email", icon: Mail },
@@ -25,6 +27,7 @@ export const settingsNavItems: SettingsNavItem[] = [
 
 /** Coop manager login — not shown on the public vitrine */
 export const coopLoginSettingsNavItems: SettingsNavItem[] = [
+  { id: "language", label: "Langue", icon: Globe },
   { id: "name", label: "Nom du contact", icon: User },
   { id: "email", label: "Email de connexion", icon: Mail },
   { id: "password", label: "Mot de passe", icon: KeyRound },
@@ -33,6 +36,7 @@ export const coopLoginSettingsNavItems: SettingsNavItem[] = [
 
 /** Platform admin account */
 export const adminSettingsNavItems: SettingsNavItem[] = [
+  { id: "language", label: "Langue", icon: Globe },
   { id: "avatar", label: "Photo de profil", icon: UserCircle },
   { id: "name", label: "Nom", icon: User },
   { id: "email", label: "Email", icon: Mail },

@@ -1,3 +1,5 @@
+"use client";
+
 import {
   BarChart3,
   ClipboardList,
@@ -7,6 +9,7 @@ import {
   Settings,
   type LucideIcon,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export type AdminNavItem = {
   href: string;
@@ -16,42 +19,49 @@ export type AdminNavItem = {
   badgeKey?: "inscriptions";
 };
 
-export const adminNavItems: AdminNavItem[] = [
-  {
-    href: "/dashboard/admin",
-    label: "Vue d'ensemble",
-    shortLabel: "Accueil",
-    icon: LayoutDashboard,
-  },
-  {
-    href: "/dashboard/admin/inscriptions",
-    label: "Inscriptions coop.",
-    shortLabel: "Inscriptions",
-    icon: ClipboardList,
-    badgeKey: "inscriptions",
-  },
-  {
-    href: "/dashboard/admin/historique",
-    label: "Historique",
-    shortLabel: "Historique",
-    icon: History,
-  },
-  {
-    href: "/dashboard/admin/onssa",
-    label: "Bases ONSSA",
-    shortLabel: "ONSSA",
-    icon: Database,
-  },
-  {
-    href: "/dashboard/admin/analytique",
-    label: "Analytique",
-    shortLabel: "Stats",
-    icon: BarChart3,
-  },
-  {
-    href: "/dashboard/admin/parametres",
-    label: "Mon compte",
-    shortLabel: "Compte",
-    icon: Settings,
-  },
-];
+/** @deprecated Use `useAdminNavItems()` instead. */
+export const adminNavItems: AdminNavItem[] = [];
+
+export function useAdminNavItems(): AdminNavItem[] {
+  const t = useTranslations("admin.nav");
+
+  return [
+    {
+      href: "/dashboard/admin",
+      label: t("overview"),
+      shortLabel: t("overviewShort"),
+      icon: LayoutDashboard,
+    },
+    {
+      href: "/dashboard/admin/inscriptions",
+      label: t("registrations"),
+      shortLabel: t("registrationsShort"),
+      icon: ClipboardList,
+      badgeKey: "inscriptions",
+    },
+    {
+      href: "/dashboard/admin/historique",
+      label: t("history"),
+      shortLabel: t("historyShort"),
+      icon: History,
+    },
+    {
+      href: "/dashboard/admin/onssa",
+      label: t("onssa"),
+      shortLabel: t("onssaShort"),
+      icon: Database,
+    },
+    {
+      href: "/dashboard/admin/analytique",
+      label: t("analytics"),
+      shortLabel: t("analyticsShort"),
+      icon: BarChart3,
+    },
+    {
+      href: "/dashboard/admin/parametres",
+      label: t("account"),
+      shortLabel: t("accountShort"),
+      icon: Settings,
+    },
+  ];
+}

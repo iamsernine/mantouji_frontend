@@ -1,11 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Star } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { createProductReview } from "@/lib/api";
 import { resendVerificationEmail } from "@/lib/auth";
 import { ApiRequestError } from "@/lib/api-client";
+import { useApiErrorMessage } from "@/lib/i18n/api-error";
 import { useAuth } from "@/contexts/auth-context";
 import { useTopNotification } from "@/components/ui/top-notification";
 import { cn } from "@/lib/utils";
@@ -14,6 +16,10 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
   const router = useRouter();
   const { user, role, ready } = useAuth();
   const top = useTopNotification();
+  const t = useTranslations("products.composer");
+  const tToast = useTranslations("products.composer.toast");
+  const tAuthToast = useTranslations("auth.toast");
+  const getApiError = useApiErrorMessage();
 
   const [note, setNote] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
@@ -26,12 +32,12 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
 
   const canReview = !!user && user.isVerified && role === "CLIENT";
   const gateMessage = useMemo(() => {
-    if (!ready) return "Chargement…";
-    if (!user) return "Connectez-vous pour laisser un avis.";
-    if (role !== "CLIENT") return "Seuls les clients peuvent laisser un avis.";
-    if (!user.isVerified) return "Vérifiez votre email pour laisser un avis.";
+    if (!ready) return t("gateLoading");
+    if (!user) return t("gateLogin");
+    if (role !== "CLIENT") return t("gateRole");
+    if (!user.isVerified) return t("gateVerify");
     return "";
-  }, [ready, user, role]);
+  }, [ready, user, role, t]);
 
   async function handleSubmit() {
     if (busy) return;
@@ -39,9 +45,9 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
     if (!user) {
       top.show({
         variant: "warning",
-        title: "Connexion requise",
-        description: "Connectez-vous pour noter et commenter ce produit.",
-        actionLabel: "Se connecter",
+        title: tToast("loginRequired"),
+        description: tToast("loginDesc"),
+        actionLabel: tToast("loginAction"),
         onAction: () => router.push(`/login?next=${encodeURIComponent(nextUrl)}`),
       });
       return;
@@ -50,8 +56,8 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
     if (role !== "CLIENT") {
       top.show({
         variant: "warning",
-        title: "Accès réservé aux clients",
-        description: "Seuls les comptes client peuvent commenter ou noter un produit.",
+        title: tToast("clientsOnly"),
+        description: tToast("clientsOnlyDesc"),
         durationMs: 6500,
       });
       return;
@@ -60,17 +66,15 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
     if (!user.isVerified) {
       top.show({
         variant: "warning",
-        title: "Email non vérifié",
-        description:
-          "Veuillez vérifier votre email pour pouvoir commenter ou noter un produit.",
-        actionLabel: "Renvoyer l’email",
+        title: tToast("unverified"),
+        description: tToast("unverifiedDesc"),
+        actionLabel: tToast("resendAction"),
         onAction: async () => {
           await resendVerificationEmail(user.email);
           top.show({
             variant: "success",
-            title: "Email envoyé",
-            description:
-              "Nous venons de vous renvoyer l’email de confirmation. Après vérification, reconnectez-vous.",
+            title: tAuthToast("emailSentTitle"),
+            description: tAuthToast("emailSentDesc"),
           });
         },
       });
@@ -80,8 +84,8 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
     if (note < 1 || note > 5) {
       top.show({
         variant: "warning",
-        title: "Note manquante",
-        description: "Choisissez une note entre 1 et 5 étoiles.",
+        title: tToast("missingRating"),
+        description: tToast("missingRatingDesc"),
         durationMs: 4500,
       });
       return;
@@ -99,8 +103,8 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
       setCommentaire("");
       top.show({
         variant: "success",
-        title: "Merci pour votre avis",
-        description: "Votre note et votre commentaire ont été publiés.",
+        title: tToast("thanks"),
+        description: tToast("published"),
         durationMs: 5000,
       });
       router.refresh();
@@ -109,9 +113,9 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
         if (e.status === 401) {
           top.show({
             variant: "warning",
-            title: "Session expirée",
-            description: "Veuillez vous reconnecter pour laisser un avis.",
-            actionLabel: "Se connecter",
+            title: tToast("session"),
+            description: tToast("sessionDesc"),
+            actionLabel: tToast("loginAction"),
             onAction: () => router.push(`/login?next=${encodeURIComponent(nextUrl)}`),
           });
           return;
@@ -119,17 +123,15 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
         if (e.status === 403) {
           top.show({
             variant: "warning",
-            title: "Action non autorisée",
-            description:
-              "Votre compte doit être vérifié pour commenter ou noter un produit.",
-            actionLabel: "Renvoyer l’email",
+            title: tToast("forbidden"),
+            description: tToast("forbiddenDesc"),
+            actionLabel: tToast("resendAction"),
             onAction: async () => {
               await resendVerificationEmail(user.email);
               top.show({
                 variant: "success",
-                title: "Email envoyé",
-                description:
-                  "Nous venons de vous renvoyer l’email de confirmation. Après vérification, reconnectez-vous.",
+                title: tAuthToast("emailSentTitle"),
+                description: tAuthToast("emailSentDesc"),
               });
             },
           });
@@ -137,16 +139,15 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
         }
         top.show({
           variant: "error",
-          title: "Impossible d’envoyer l’avis",
-          description: e.message,
+          title: tToast("fail"),
+          description: getApiError(e),
         });
         return;
       }
-
       top.show({
         variant: "error",
-        title: "Erreur inattendue",
-        description: "Veuillez réessayer dans quelques instants.",
+        title: tToast("unexpected"),
+        description: tToast("retry"),
       });
     } finally {
       setBusy(false);
@@ -157,10 +158,8 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
     <section className="rounded-2xl border border-charcoal/10 bg-white p-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="font-serif text-xl font-semibold text-charcoal">Laisser un avis</h2>
-          <p className="mt-1 text-sm text-charcoal/60">
-            Votre note aide d’autres clients à choisir.
-          </p>
+          <h2 className="font-serif text-xl font-semibold text-charcoal">{t("title")}</h2>
+          <p className="mt-1 text-sm text-charcoal/60">{t("subtitle")}</p>
         </div>
         {!canReview ? (
           <div className="rounded-full border border-charcoal/15 bg-cream px-3 py-1 text-xs font-semibold uppercase tracking-wider text-charcoal/70">
@@ -183,7 +182,7 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
                 onMouseEnter={() => setHover(value)}
                 onMouseLeave={() => setHover(null)}
                 onClick={() => setNote(value)}
-                aria-label={`${value} étoile${value > 1 ? "s" : ""}`}
+                aria-label={t("starAria", { n: value })}
               >
                 <Star
                   className={cn(
@@ -202,7 +201,7 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
 
       <div className="mt-4">
         <label className="text-sm font-semibold text-charcoal" htmlFor="avis-commentaire">
-          Commentaire (optionnel)
+          {t("commentLabel")}
         </label>
         <textarea
           id="avis-commentaire"
@@ -210,7 +209,7 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
           rows={4}
           value={commentaire}
           onChange={(e) => setCommentaire(e.target.value)}
-          placeholder="Partagez votre expérience…"
+          placeholder={t("placeholder")}
           disabled={busy || !canReview}
         />
       </div>
@@ -228,25 +227,24 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
                   await resendVerificationEmail(user.email);
                   top.show({
                     variant: "success",
-                    title: "Email envoyé",
-                    description:
-                      "Nous venons de vous renvoyer l’email de confirmation. Après vérification, reconnectez-vous.",
+                    title: tAuthToast("emailSentTitle"),
+                    description: tAuthToast("emailSentDesc"),
                   });
                 } catch {
                   top.show({
                     variant: "error",
-                    title: "Échec de l’envoi",
-                    description: "Impossible de renvoyer l’email pour le moment.",
+                    title: tAuthToast("sendFailedTitle"),
+                    description: tAuthToast("sendFailedDesc"),
                   });
                 } finally {
                   setBusy(false);
                 }
               }}
             >
-              Renvoyer l’email de confirmation
+              {t("resend")}
             </button>
           ) : (
-            <span>Vous devez être connecté et avoir vérifié votre email.</span>
+            <span>{t("footerVerify")}</span>
           )}
         </div>
         <button
@@ -255,10 +253,9 @@ export function ProductReviewComposer({ produitId }: { produitId: string }) {
           onClick={handleSubmit}
           className="rounded-xl bg-burgundy px-4 py-2 text-sm font-semibold text-white hover:bg-burgundy/90 disabled:opacity-60"
         >
-          {busy ? "Envoi…" : "Publier"}
+          {busy ? t("publishing") : t("publish")}
         </button>
       </div>
     </section>
   );
 }
-

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
 import { getFiliereIcon } from "@/data/onssa-filiere-icons";
 import type { FiliereSheetRow } from "@/lib/onssa-db-storage";
@@ -12,6 +13,8 @@ type Props = {
 };
 
 export function OnssaFiliereGrid({ filieres, onSelect, onAddFiliere }: Props) {
+  const t = useTranslations("admin.onssa");
+  const tBureau = useTranslations("onssa.bureau");
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {filieres.map((f) => {
@@ -35,7 +38,7 @@ export function OnssaFiliereGrid({ filieres, onSelect, onAddFiliere }: Props) {
             </span>
             {f.enBaseNationale && (
               <span className="text-[10px] uppercase tracking-wider text-sage">
-                En base
+                {tBureau("inBaseAria")}
               </span>
             )}
           </button>
@@ -49,7 +52,7 @@ export function OnssaFiliereGrid({ filieres, onSelect, onAddFiliere }: Props) {
         >
           <Plus className="h-8 w-8 stroke-[1.25]" />
           <span className="text-xs font-medium uppercase tracking-wide">
-            Nouvelle filière
+            {t("newFiliere")}
           </span>
         </button>
       )}

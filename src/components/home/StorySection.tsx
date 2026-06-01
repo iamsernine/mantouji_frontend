@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
+import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import { images } from "@/lib/images";
 import { shouldBypassImageOptimizer } from "@/lib/media-url";
 
 export function StorySection() {
+  const t = useTranslations("home.story");
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -22,7 +24,7 @@ export function StorySection() {
           <motion.div style={{ y: imgY }} className="absolute inset-0 -top-[20%] h-[140%] w-full">
             <Image
               src={images.hero.story}
-              alt="Artisan du terroir marocain"
+              alt={t("imageAlt")}
               fill
               className="object-cover grayscale-[20%]"
               sizes="100vw"
@@ -37,12 +39,10 @@ export function StorySection() {
           className="relative z-10 -mt-32 ml-auto w-full bg-cream/95 p-8 lg:-mt-48 lg:mr-0 lg:w-3/4 lg:p-16"
         >
           <h2 className="mb-8 font-serif text-3xl text-burgundy sm:text-4xl lg:text-5xl lg:leading-tight">
-            « Le client n&apos;achète pas seulement un produit, il découvre une histoire. »
+            {t("quote")}
           </h2>
           <p className="mb-8 text-lg font-light leading-relaxed text-charcoal/70 lg:text-xl">
-            Chaque goutte d&apos;huile, chaque flacon de miel, chaque épice raconte le parcours
-            d&apos;hommes et de femmes liés à leur terre. C&apos;est l&apos;héritage d&apos;une
-            nature généreuse et d&apos;un travail patiemment accompli.
+            {t("body")}
           </p>
           <div className="h-px w-16 bg-burgundy/40" />
         </motion.div>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, useInView } from "motion/react";
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ProductThumbnail } from "@/components/ui/product-thumbnail";
 import { formatPrice } from "@/lib/utils";
@@ -56,6 +57,7 @@ function ProductCard({
 }
 
 export function FeaturedProducts() {
+  const t = useTranslations("home.featuredProducts");
   const [products, setProducts] = useState<Produit[]>([]);
 
   useEffect(() => {
@@ -151,7 +153,7 @@ export function FeaturedProducts() {
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
             className="mb-6 font-serif text-4xl text-burgundy sm:text-5xl lg:text-6xl"
           >
-            Trésors du terroir.
+            {t("title")}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 30 }}
@@ -159,7 +161,7 @@ export function FeaturedProducts() {
             transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-md text-lg font-light text-charcoal/70"
           >
-            Une sélection minutieuse des plus belles richesses que la nature marocaine nous offre.
+            {t("subtitle")}
           </motion.p>
         </div>
         <motion.div
@@ -172,7 +174,7 @@ export function FeaturedProducts() {
             href="/produits"
             className="group flex items-center border-b border-charcoal/20 pb-2 text-charcoal transition-colors hover:border-burgundy hover:text-burgundy"
           >
-            <span className="mr-4 text-sm uppercase tracking-widest">Voir tout le catalogue</span>
+            <span className="mr-4 text-sm uppercase tracking-widest">{t("viewAll")}</span>
             <ArrowRight className="h-4 w-4 stroke-1 transition-transform group-hover:translate-x-2" />
           </Link>
         </motion.div>
@@ -199,7 +201,7 @@ export function FeaturedProducts() {
           href="/produits"
           className="group inline-flex items-center border-b border-charcoal/20 pb-2"
         >
-          <span className="mr-4 text-sm uppercase tracking-widest">Voir tout</span>
+          <span className="mr-4 text-sm uppercase tracking-widest">{t("viewAllShort")}</span>
           <ArrowRight className="h-4 w-4 stroke-1 transition-transform group-hover:translate-x-2" />
         </Link>
       </div>

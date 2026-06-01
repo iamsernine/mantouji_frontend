@@ -1,3 +1,5 @@
+import { writeLocaleCookie } from "@/lib/locale-cookie";
+
 export type PreferredLanguage = "fr" | "ar";
 
 const STORAGE_KEY = "mantouji_preferred_language";
@@ -18,4 +20,5 @@ export function applyPreferredLanguage(lang: PreferredLanguage) {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   setStoredPreferredLanguage(lang);
+  writeLocaleCookie(lang);
 }

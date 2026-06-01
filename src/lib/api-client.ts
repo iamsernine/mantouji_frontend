@@ -1,16 +1,10 @@
 import type { ApiError, ApiResponse, ApiSuccess } from "@/types/api";
+import { resolveApiBase, resolvePublicBaseUrl } from "@/lib/api-base";
 import { ensureValidAccessToken, forceRefreshAccessToken, handleSessionExpired } from "@/lib/auth-session";
 import { getAccessToken } from "@/lib/auth-storage";
 
 function getApiBase() {
-  if (typeof window === "undefined") {
-    return (
-      process.env.API_INTERNAL_URL ??
-      process.env.NEXT_PUBLIC_API_BASE_URL ??
-      "http://localhost:8000/api/v1"
-    );
-  }
-  return process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000/api/v1";
+  return resolveApiBase();
 }
 
 export class ApiRequestError extends Error {
@@ -119,8 +113,5 @@ export function getApiBaseUrl() {
 
 /** Browser-facing API host (uploads, media). Never use Docker-internal hostnames. */
 export function getPublicBaseUrl() {
-  const base =
-    process.env.NEXT_PUBLIC_API_BASE_URL ??
-    "http://localhost:8000/api/v1";
-  return base.replace(/\/api\/v1\/?$/, "");
+  return resolvePublicBaseUrl();
 }

@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { DashboardMobileHeader } from "@/components/dashboard/DashboardMobileHeader";
 import type { AnimatedMobileMenuLink } from "@/components/layout/AnimatedMobileMenu";
 import { AdminNavLinks } from "./AdminNavLinks";
-import { adminNavItems } from "./admin-nav";
+import { useAdminNavItems } from "./admin-nav";
 import { DashboardSidebarFooter } from "@/components/dashboard/DashboardSidebarFooter";
 import { listPendingCooperatives } from "@/lib/api";
 import { usePathname } from "next/navigation";
@@ -14,6 +15,8 @@ import { usePathname } from "next/navigation";
 export function AdminDashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [pendingCount, setPendingCount] = useState(0);
+  const t = useTranslations("admin.shell");
+  const adminNavItems = useAdminNavItems();
 
   useEffect(() => {
     listPendingCooperatives()
@@ -26,7 +29,7 @@ export function AdminDashboardShell({ children }: { children: React.ReactNode })
       item.href === "/dashboard/admin"
         ? pathname === item.href
         : pathname.startsWith(item.href)
-    )?.label ?? "Administration";
+    )?.label ?? t("fallback");
 
   const menuLinks = useMemo((): AnimatedMobileMenuLink[] => {
     return adminNavItems.map((item) => ({
@@ -34,7 +37,7 @@ export function AdminDashboardShell({ children }: { children: React.ReactNode })
       label: item.label,
       badge: item.badgeKey === "inscriptions" ? pendingCount : undefined,
     }));
-  }, [pendingCount]);
+  }, [adminNavItems, pendingCount]);
 
   return (
     <div className="flex min-h-[100dvh] w-full flex-col bg-cream lg:flex-row">
@@ -44,7 +47,7 @@ export function AdminDashboardShell({ children }: { children: React.ReactNode })
             <BrandLogo priority />
           </Link>
           <p className="text-xs font-medium uppercase tracking-widest text-burgundy">
-            Administration
+            {t("eyebrow")}
           </p>
           <p className="mt-1 font-serif text-lg leading-tight text-charcoal">
             Mantouji
@@ -55,7 +58,7 @@ export function AdminDashboardShell({ children }: { children: React.ReactNode })
         </div>
         <DashboardSidebarFooter
           accountHref="/dashboard/admin/parametres"
-          accountLabel="Mon compte administrateur"
+          accountLabel={t("accountLabel")}
         />
       </aside>
 
@@ -63,7 +66,7 @@ export function AdminDashboardShell({ children }: { children: React.ReactNode })
         homeHref="/dashboard/admin"
         logoHref="/dashboard/admin"
         centerMode="context"
-        eyebrow="Administration"
+        eyebrow={t("eyebrow")}
         title={currentLabel}
         menuLinks={menuLinks}
       />

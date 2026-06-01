@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { memo, useCallback, useEffect, useState } from "react";
 import { getCooperatives, getProducts } from "@/lib/api";
 import type { MoroccoMapCode } from "@/data/morocco-admin-regions";
@@ -93,9 +94,22 @@ function regionStyle(mapCode: MoroccoMapCode | string) {
   };
 }
 
+function regionDisplayName(
+  mapCode: string | undefined,
+  fallback: string,
+  tData: (key: string) => string
+): string {
+  if (mapCode?.startsWith("MA")) {
+    return tData(`moroccoRegionNames.${mapCode}`);
+  }
+  return fallback;
+}
+
 export const InteractiveMoroccoMap = memo(function InteractiveMoroccoMap({
   onRegionSelect,
 }: InteractiveMoroccoMapProps) {
+  const tRegions = useTranslations("regions");
+  const tData = useTranslations("data");
   const { geoData, loading, error } = useMoroccoGeoJson();
   const projection = useMoroccoProjection(geoData);
   const [regionLookup, setRegionLookup] = useState(() =>
@@ -126,29 +140,29 @@ export const InteractiveMoroccoMap = memo(function InteractiveMoroccoMap({
   );
 
   const onRegionEnter = useCallback(
-    (name: string, e: React.MouseEvent<SVGElement>) => {
-      setHoveredName(name);
+    (name: string, mapCode: string | undefined, e: React.MouseEvent<SVGElement>) => {
+      setHoveredName(regionDisplayName(mapCode, name, tData));
       const pt = pointerFromMouseEvent(e);
       if (pt) setPointer(pt);
     },
-    []
+    [tData]
   );
 
   const onRegionMove = useCallback(
-    (name: string, e: React.MouseEvent<SVGElement>) => {
-      setHoveredName(name);
+    (name: string, mapCode: string | undefined, e: React.MouseEvent<SVGElement>) => {
+      setHoveredName(regionDisplayName(mapCode, name, tData));
       const pt = pointerFromMouseEvent(e);
       if (pt) setPointer(pt);
     },
-    []
+    [tData]
   );
 
   const onRegionFocus = useCallback(
-    (name: string, e: React.FocusEvent<SVGElement>) => {
-      setHoveredName(name);
+    (name: string, mapCode: string | undefined, e: React.FocusEvent<SVGElement>) => {
+      setHoveredName(regionDisplayName(mapCode, name, tData));
       setPointer(pointerFromFocusEvent(e));
     },
-    []
+    [tData]
   );
 
   if (loading) {
@@ -162,9 +176,7 @@ export const InteractiveMoroccoMap = memo(function InteractiveMoroccoMap({
 
   if (error || !geoData || !projection) {
     return (
-      <p className="py-16 text-center text-sm text-charcoal/60">
-        Impossible de charger la carte géographique.
-      </p>
+      <p className="py-16 text-center text-sm text-charcoal/60">{tRegions("mapLoadError")}</p>
     );
   }
 
@@ -191,7 +203,7 @@ export const InteractiveMoroccoMap = memo(function InteractiveMoroccoMap({
             width={MOROCCO_MAP_WIDTH}
             height={MOROCCO_MAP_HEIGHT}
             className="morocco-map-svg pointer-events-auto block h-full w-full touch-manipulation"
-            aria-label="Carte interactive des régions du Maroc"
+            aria-label={tRegions("mapAria")}
           >
             <Geographies geography={geoData}>
               {({ geographies }) =>
@@ -202,6 +214,8 @@ export const InteractiveMoroccoMap = memo(function InteractiveMoroccoMap({
                     regionLookup
                   );
                   const name = regionMeta?.name ?? geoId;
+                  const mapCode = regionMeta?.mapCode ?? geoId;
+                  const displayName = regionDisplayName(mapCode, name, tData);
                   const regionSlug =
                     regionMeta?.id ?? regionSlugFromName(name);
 
@@ -211,10 +225,10 @@ export const InteractiveMoroccoMap = memo(function InteractiveMoroccoMap({
                       geography={geo}
                       tabIndex={0}
                       role="button"
-                      aria-label={name}
-                      onMouseEnter={(e) => onRegionEnter(name, e)}
-                      onMouseMove={(e) => onRegionMove(name, e)}
-                      onFocus={(e) => onRegionFocus(name, e)}
+                      aria-label={displayName}
+                      onMouseEnter={(e) => onRegionEnter(name, mapCode, e)}
+                      onMouseMove={(e) => onRegionMove(name, mapCode, e)}
+                      onFocus={(e) => onRegionFocus(name, mapCode, e)}
                       onBlur={clearHover}
                       onClick={() => onRegionSelect?.(regionSlug)}
                       onKeyDown={(e) => {

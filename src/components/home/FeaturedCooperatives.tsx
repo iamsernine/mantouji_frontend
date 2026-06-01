@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { motion, useInView } from "motion/react";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { ProductImage } from "@/components/ui/product-image";
 import { getFeaturedCooperatives } from "@/lib/api";
 import type { Cooperative } from "@/types/cooperative";
 
 export function FeaturedCooperatives() {
+  const t = useTranslations("home.featuredCoops");
   const [featured, setFeatured] = useState<Cooperative | null>(null);
 
   useEffect(() => {
@@ -50,8 +52,8 @@ export function FeaturedCooperatives() {
               transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="mb-8 font-serif text-4xl leading-tight sm:text-5xl"
             >
-              Celles et ceux qui <br />
-              <span className="text-terracotta">façonnent la terre.</span>
+              {t("title")} <br />
+              <span className="text-terracotta">{t("titleAccent")}</span>
             </motion.h2>
 
             <motion.p
@@ -60,9 +62,7 @@ export function FeaturedCooperatives() {
               transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="mb-10 max-w-lg text-lg font-light leading-relaxed text-cream/70"
             >
-              Derrière chaque goutte d&apos;huile et chaque grain d&apos;épice, il y a des mains
-              expertes. Nous mettons en lumière les coopératives rurales qui préservent le
-              savoir-faire ancestral du Maroc avec passion et dignité.
+              {t("body")}
             </motion.p>
 
             <motion.div
@@ -74,23 +74,30 @@ export function FeaturedCooperatives() {
               <div>
                 <h4 className="mb-2 font-serif text-3xl text-terracotta">40+</h4>
                 <span className="text-sm uppercase tracking-widest text-cream/50">
-                  Coopératives partenaires
+                  {t("statCoops")}
                 </span>
               </div>
               <div>
                 <h4 className="mb-2 font-serif text-3xl text-terracotta">12</h4>
                 <span className="text-sm uppercase tracking-widest text-cream/50">
-                  Régions marocaines
+                  {t("statRegions")}
                 </span>
               </div>
             </motion.div>
 
-            <Link
-              href="/cooperatives"
-              className="mt-10 inline-flex border-b border-cream/30 pb-2 text-sm uppercase tracking-widest text-cream/80 transition-colors hover:border-terracotta hover:text-terracotta"
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+              transition={{ duration: 1, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-12"
             >
-              Voir toutes les coopératives
-            </Link>
+              <Link
+                href="/cooperatives"
+                className="inline-block border-b border-terracotta pb-1 text-sm uppercase tracking-widest text-terracotta transition-colors hover:text-cream"
+              >
+                {t("link")}
+              </Link>
+            </motion.div>
           </div>
         </div>
       </div>

@@ -1,0 +1,15 @@
+{
+  "sessionExpired": "Session expirée. Veuillez vous reconnecter.",
+  "emailExists": "Cette adresse email est déjà utilisée.",
+  "wrongPassword": "Mot de passe incorrect.",
+  "generic": "Une erreur est survenue. Réessayez.",
+  "login": "Connexion impossible. Réessayez.",
+  "upload": "Téléversement impossible.",
+  "invalidResponse": "Réponse API invalide.",
+  "requestFailed": "La requête a échoué.",
+  "loadSettings": "Impossible de charger les paramètres.",
+  "loadAccount": "Impossible de charger le compte.",
+  "saveFailed": "Enregistrement impossible.",
+  "deleteFailed": "Suppression impossible.",
+  "networkError": "Erreur réseau. Vérifiez votre connexion."
+}

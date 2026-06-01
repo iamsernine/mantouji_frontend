@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import { MapPin, MessageCircle, Star } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { MapPin, MessageCircle } from "lucide-react";
 import { ProductThumbnail } from "@/components/ui/product-thumbnail";
 import { Badge } from "@/components/ui/badge";
 import { CertificationBadge } from "./CertificationBadge";
@@ -7,15 +10,35 @@ import { generateWhatsAppLink } from "@/lib/whatsapp";
 import { formatPrice, productRatingStats } from "@/lib/utils";
 import type { Produit } from "@/types/product";
 
+function availabilityLabel(
+  disponibilite: Produit["disponibilite"],
+  t: ReturnType<typeof useTranslations<"products.availability">>
+) {
+  if (disponibilite === "EN_STOCK") return t("available");
+  if (disponibilite === "LIMITE") return t("limited");
+  return t("out");
+}
+
 export function ProductCard({ produit }: { produit: Produit }) {
+  const t = useTranslations("products");
+  const tAvail = useTranslations("products.availability");
+  const tWhatsapp = useTranslations("whatsapp");
   const { average: rating } = productRatingStats(produit);
-  const whatsappHref = generateWhatsAppLink("212600000000", produit.nom);
+  const whatsappHref = generateWhatsAppLink(
+    "212600000000",
+    produit.nom,
+    tWhatsapp("messageProduct", { productName: produit.nom })
+  );
 
   return (
     <article className="group border-b border-charcoal/10 py-8">
       <Link href={`/produits/${produit.id}`} className="flex flex-col gap-6 sm:flex-row">
         <div className="shrink-0 sm:w-24">
-          <ProductThumbnail produit={produit} size="lg" className="group-hover:ring-2 group-hover:ring-burgundy/20" />
+          <ProductThumbnail
+            produit={produit}
+            size="lg"
+            className="group-hover:ring-2 group-hover:ring-burgundy/20"
+          />
           {produit.certifications[0] && (
             <div className="absolute left-0 top-0">
               <CertificationBadge cert={produit.certifications[0]} />
@@ -29,7 +52,7 @@ export function ProductCard({ produit }: { produit: Produit }) {
             </h3>
             {rating > 0 && (
               <span className="flex shrink-0 items-center gap-1 text-sm text-charcoal/60">
-                <Star className="h-4 w-4 fill-gold text-gold" />
+                <span className="sr-only">{t("reviews.avgAria")}</span>
                 {rating}
               </span>
             )}
@@ -50,11 +73,7 @@ export function ProductCard({ produit }: { produit: Produit }) {
                     : "outline"
               }
             >
-              {produit.disponibilite === "EN_STOCK"
-                ? "Disponible"
-                : produit.disponibilite === "LIMITE"
-                  ? "Stock limité"
-                  : "Rupture"}
+              {availabilityLabel(produit.disponibilite, tAvail)}
             </Badge>
           </div>
           <div className="flex flex-wrap gap-6 pt-2">
@@ -62,7 +81,7 @@ export function ProductCard({ produit }: { produit: Produit }) {
               href={`/produits/${produit.id}`}
               className="text-sm uppercase tracking-widest text-burgundy"
             >
-              Voir la fiche
+              {t("card.view")}
             </Link>
             <Link
               href={whatsappHref}

@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { useFormat } from "@/lib/i18n/use-format";
 import {
   Columns,
   Download,
@@ -35,6 +37,8 @@ export function SpreadsheetEditor({
   columnDefaults,
   readOnlyHeaders = [],
 }: Props) {
+  const t = useTranslations("admin.spreadsheet");
+  const { formatDateTime } = useFormat();
   const [headers, setHeaders] = useState<string[]>(initial.headers);
   const [rows, setRows] = useState<string[][]>(initial.rows);
   const [selectedRows, setSelectedRows] = useState<Set<number>>(new Set());
@@ -124,7 +128,9 @@ export function SpreadsheetEditor({
       updatedAt: new Date().toISOString(),
     };
     onSave(data);
-    setSavedAt(new Date().toLocaleTimeString("fr-FR"));
+    setSavedAt(
+      formatDateTime(new Date(), { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+    );
   };
 
   const handleExport = () => {
@@ -150,11 +156,11 @@ export function SpreadsheetEditor({
       <div className="flex flex-wrap gap-2">
         <Button type="button" size="sm" variant="outline" onClick={addRow}>
           <Rows className="h-4 w-4" />
-          Ligne
+          {t("row")}
         </Button>
         <Button type="button" size="sm" variant="outline" onClick={addColumn}>
           <Columns className="h-4 w-4" />
-          Colonne
+          {t("column")}
         </Button>
         <Button
           type="button"
@@ -164,7 +170,7 @@ export function SpreadsheetEditor({
           disabled={!selectedRows.size}
         >
           <Trash2 className="h-4 w-4" />
-          Suppr. lignes
+          {t("deleteRows")}
         </Button>
         <Button
           type="button"
@@ -174,15 +180,15 @@ export function SpreadsheetEditor({
           disabled={!selectedCols.size}
         >
           <Trash2 className="h-4 w-4" />
-          Suppr. colonnes
+          {t("deleteCols")}
         </Button>
         <Button type="button" size="sm" onClick={handleSave}>
           <Save className="h-4 w-4" />
-          Enregistrer
+          {t("save")}
         </Button>
         <Button type="button" size="sm" variant="outline" onClick={handleExport}>
           <Download className="h-4 w-4" />
-          Export CSV
+          {t("export")}
         </Button>
         <Button
           type="button"
@@ -191,7 +197,7 @@ export function SpreadsheetEditor({
           onClick={() => fileRef.current?.click()}
         >
           <Upload className="h-4 w-4" />
-          Import CSV
+          {t("import")}
         </Button>
         <input
           ref={fileRef}
@@ -210,7 +216,7 @@ export function SpreadsheetEditor({
       </div>
 
       {savedAt && (
-        <p className="text-xs text-sage">Enregistré à {savedAt}</p>
+        <p className="text-xs text-sage">{t("savedAt", { time: savedAt })}</p>
       )}
 
       <div className="overflow-x-auto border border-charcoal/15 bg-white">
@@ -294,10 +300,7 @@ export function SpreadsheetEditor({
         </table>
       </div>
 
-      <p className="text-xs text-charcoal/45">
-        Cliquez sur le n° de ligne ou l&apos;en-tête de colonne pour sélectionner
-        (Maj+clic = sélection multiple). Modifiez les cellules puis Enregistrer.
-      </p>
+      <p className="text-xs text-charcoal/45">{t("helpExtended")}</p>
     </div>
   );
 }

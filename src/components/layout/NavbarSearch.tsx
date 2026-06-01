@@ -4,6 +4,7 @@ import { Search, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 type NavbarSearchProps = {
@@ -19,6 +20,7 @@ export function NavbarSearch({
   className,
   onExpandedChange,
 }: NavbarSearchProps) {
+  const t = useTranslations("nav.search");
   const [hovered, setHovered] = useState(false);
   const [query, setQuery] = useState("");
   const router = useRouter();
@@ -36,8 +38,8 @@ export function NavbarSearch({
 
   useEffect(() => {
     if (!isDesktop && expanded) {
-      const t = window.setTimeout(() => inputRef.current?.focus(), 280);
-      return () => window.clearTimeout(t);
+      const id = window.setTimeout(() => inputRef.current?.focus(), 280);
+      return () => window.clearTimeout(id);
     }
   }, [expanded, isDesktop]);
 
@@ -62,9 +64,9 @@ export function NavbarSearch({
         onClick={() => onExpandedChange?.(true)}
         className={cn(
           "flex h-11 w-11 shrink-0 items-center justify-center text-charcoal transition-colors hover:text-burgundy",
-          className
+          className,
         )}
-        aria-label="Ouvrir la recherche"
+        aria-label={t("open")}
       >
         <Search className="h-5 w-5 stroke-1" />
       </button>
@@ -84,7 +86,7 @@ export function NavbarSearch({
         "flex items-center",
         isDesktop && "justify-center",
         !isDesktop && "min-w-0 flex-1",
-        className
+        className,
       )}
     >
       <motion.div
@@ -96,7 +98,7 @@ export function NavbarSearch({
         transition={isDesktop ? { duration: 0.5, ease: [0.22, 1, 0.36, 1] } : smoothTransition}
         className={cn(
           "flex h-11 w-full items-center overflow-hidden",
-          isOpen && "border-b border-burgundy/40 transition-colors duration-500"
+          isOpen && "border-b border-burgundy/40 transition-colors duration-500",
         )}
       >
         {isDesktop ? (
@@ -108,14 +110,14 @@ export function NavbarSearch({
             type="button"
             onClick={() => onExpandedChange?.(false)}
             className="flex h-11 w-11 shrink-0 items-center justify-center text-charcoal transition-colors hover:text-burgundy"
-            aria-label="Fermer la recherche"
+            aria-label={t("close")}
           >
             <X className="h-5 w-5 stroke-1" />
           </button>
         )}
 
         <label className="sr-only" htmlFor={`nav-search-${variant}`}>
-          Rechercher un produit
+          {t("label")}
         </label>
         <motion.input
           id={`nav-search-${variant}`}
@@ -124,7 +126,7 @@ export function NavbarSearch({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={isDesktop ? () => setHovered(true) : undefined}
-          placeholder="Dattes, argan, miel..."
+          placeholder={t("placeholder")}
           initial={false}
           animate={{
             opacity: isOpen ? 1 : 0,
@@ -133,7 +135,7 @@ export function NavbarSearch({
           transition={isDesktop ? { duration: 0.4, ease: [0.22, 1, 0.36, 1] } : smoothTransition}
           className={cn(
             "h-11 min-w-0 flex-1 bg-transparent pr-3 text-sm text-charcoal outline-none placeholder:text-charcoal/40",
-            !isOpen && "pointer-events-none"
+            !isOpen && "pointer-events-none",
           )}
         />
       </motion.div>

@@ -26,6 +26,7 @@ import type {
   CoopReviewRecord,
 } from "@/types/coop-dashboard";
 import type { Cooperative } from "@/types/cooperative";
+import { useTranslations } from "next-intl";
 import type { Produit } from "@/types/product";
 
 function toCoopRecord(p: Produit, avis: Produit["avis"]): CoopProductRecord {
@@ -53,6 +54,7 @@ const CoopDashboardContext = createContext<CoopDashboardContextValue | null>(nul
 
 export function CoopDashboardProvider({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
+  const tProducts = useTranslations("products");
   const coopId = user?.cooperativeProfileId ?? "";
   const [cooperative, setCooperative] = useState<Cooperative | undefined>();
   const [products, setProducts] = useState<CoopProductRecord[]>([]);
@@ -92,7 +94,7 @@ export function CoopDashboardProvider({ children }: { children: React.ReactNode 
       const namedReviews: CoopReviewRecord[] = [];
       for (const row of reviewRows) {
         const produit = list.find((p) => p.id === row.produitId);
-        const nom = produit?.nom ?? "Produit";
+        const nom = produit?.nom ?? tProducts("fallbackName");
         const { produitId, ...avis } = row;
         const listForProduct = avisByProduct.get(produitId) ?? [];
         listForProduct.push(avis);
@@ -113,7 +115,7 @@ export function CoopDashboardProvider({ children }: { children: React.ReactNode 
     } finally {
       setReady(true);
     }
-  }, [coopId]);
+  }, [coopId, tProducts]);
 
   useEffect(() => {
     setReady(false);

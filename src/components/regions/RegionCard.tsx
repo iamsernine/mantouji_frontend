@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { ProductImage } from "@/components/ui/product-image";
 import { ArrowRight } from "lucide-react";
 import type { RegionCatalogMeta } from "@/types/region-catalog";
@@ -9,6 +12,8 @@ type RegionCardProps = {
 };
 
 export function RegionCard({ region, coopCount }: RegionCardProps) {
+  const t = useTranslations("regions.card");
+
   return (
     <Link
       href={`/regions?region=${region.mapCode}`}
@@ -34,19 +39,17 @@ export function RegionCard({ region, coopCount }: RegionCardProps) {
         <p className="mt-3 text-xs uppercase tracking-widest text-charcoal/40">
           {coopCount !== undefined && (
             <>
-              {coopCount} coopérative{coopCount !== 1 ? "s" : ""}
+              {t("coopCount", { count: coopCount })}
               {region.productCount !== undefined && " · "}
             </>
           )}
           {region.productCount !== undefined && (
-            <>
-              {region.productCount} produit{region.productCount !== 1 ? "s" : ""}
-            </>
+            <>{t("productCount", { count: region.productCount })}</>
           )}
         </p>
       )}
       <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-burgundy">
-        Voir les coopératives
+        {t("viewCoops")}
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
       </span>
     </Link>

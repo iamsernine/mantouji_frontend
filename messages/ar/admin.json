@@ -1,0 +1,112 @@
+{
+  "shell": {
+    "eyebrow": "الإدارة",
+    "fallback": "الإدارة",
+    "accountLabel": "حساب المسؤول"
+  },
+  "nav": {
+    "overview": "نظرة عامة",
+    "overviewShort": "الرئيسية",
+    "registrations": "تسجيلات التعاونيات",
+    "registrationsShort": "التسجيلات",
+    "history": "السجل",
+    "historyShort": "السجل",
+    "onssa": "قواعد ONSSA",
+    "onssaShort": "ONSSA",
+    "analytics": "التحليلات",
+    "analyticsShort": "إحصاء",
+    "account": "حسابي",
+    "accountShort": "الحساب"
+  },
+  "overview": {
+    "dashboardTitle": "لوحة تحكم منتوجي",
+    "statsRequests": "طلبات التعاونيات",
+    "statsUsers": "المستخدمون",
+    "statsCoops": "التعاونيات",
+    "statsAnalytics": "التحليلات",
+    "pendingTitle": "تعاونيات قيد الانتظار",
+    "pendingDesc": "صادقوا على تسجيلات التعاونيات الجديدة.",
+    "pendingEmpty": "لا طلبات قيد الانتظار.",
+    "approve": "موافقة",
+    "viewAll": "عرض جميع التسجيلات",
+    "tableCoop": "التعاونية",
+    "tableRegion": "الجهة",
+    "tableStatus": "الحالة",
+    "tableAction": "إجراء"
+  },
+  "registrations": {
+    "loading": "جارٍ التحميل…",
+    "empty": "لا طلبات قيد الانتظار.",
+    "examine": "فحص"
+  },
+  "review": {
+    "responsible": "المسؤول",
+    "coop": "التعاونية",
+    "proofsTitle": "وثائق الإثبات",
+    "proofsDesc": "تحققوا من الأصالة قبل المصادقة.",
+    "fieldsName": "الاسم",
+    "fieldsEmail": "البريد",
+    "fieldsPhone": "الهاتف",
+    "fieldsRegion": "الجهة",
+    "fieldsDescription": "الوصف",
+    "fieldsHistory": "القصة",
+    "fieldsContacts": "اتصالات التعاونية",
+    "approve": "موافقة",
+    "approving": "جارٍ الموافقة…",
+    "reject": "رفض الطلب",
+    "rejectReason": "سبب الرفض (اختياري)",
+    "rejectPlaceholder": "مثال: وثائق غير مقروءة أو ناقصة",
+    "confirmReject": "تأكيد الرفض",
+    "rejecting": "جارٍ الرفض…",
+    "adminNote": "ملاحظة المسؤول:",
+    "errorsRejectMessage": "يُرجى إدخال رسالة الرفض.",
+    "errorsAction": "تعذّر الإجراء."
+  },
+  "history": {
+    "title": "الملفات المعالجة",
+    "desc": "الطلبات المقبولة أو المرفوضة تُؤرشف هنا.",
+    "section": "التسجيلات المعالجة",
+    "empty": "لا ملفات مؤرشفة للمسؤول: راجعوا فضاء التعاونية → الإشعارات."
+  },
+  "analytics": {
+    "title": "التحليلات",
+    "desc": "ستُغذى الإحصائيات التفصيلية بواجهة API منتوجي.",
+    "hint": "راجعوا اللوحة الرئيسية لطلبات التعاونيات قيد الانتظار."
+  },
+  "onssa": {
+    "managerTitle": "إدارة بيانات ONSSA",
+    "managerDesc": "القطاعات في شبكة، التحرير في التبويب المخصص.",
+    "managerEyebrow": "قواعد ONSSA",
+    "tabsFilieres": "القطاعات",
+    "tabsJournal": "سجل الطلبات",
+    "tabsTables": "جداول كاملة",
+    "journalTitle": "سجل الطلبات",
+    "newFiliere": "قطاع جديد",
+    "filiereSave": "حفظ القطاع",
+    "filiereAccredHint": "اعتمادات لهذا القطاع — عدة صفوف ممكنة.",
+    "journalSearch": "بحث",
+    "journalSearchPlaceholder": "تعاونية، قطاع…",
+    "journalStatus": "الحالة",
+    "journalStatusAll": "الكل",
+    "journalStatusApproved": "مقبول",
+    "journalStatusRejected": "مرفوض",
+    "journalFiliere": "القطاع",
+    "journalDate": "التاريخ",
+    "journalCoop": "التعاونية",
+    "journalInBase": "في القاعدة",
+    "journalReason": "السبب",
+    "journalYes": "نعم",
+    "journalNo": "لا"
+  },
+  "spreadsheet": {
+    "row": "صف",
+    "column": "عمود",
+    "deleteRows": "حذف صفوف",
+    "deleteCols": "حذف أعمدة",
+    "save": "حفظ",
+    "export": "تصدير CSV",
+    "import": "استيراد CSV",
+    "savedAt": "حُفظ في {time}",
+    "help": "انقروا على رقم الصف أو رأس العمود للتحديد."
+  }
+}

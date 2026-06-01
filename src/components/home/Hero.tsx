@@ -4,11 +4,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import { images } from "@/lib/images";
 import { shouldBypassImageOptimizer } from "@/lib/media-url";
 
 export function Hero() {
+  const t = useTranslations("home.hero");
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -35,7 +37,7 @@ export function Hero() {
         >
           <Image
             src={images.hero.woman}
-            alt="Artisane marocaine du terroir"
+            alt={t("imageAlt")}
             fill
             className="object-cover object-[28%_top] sm:object-left sm:object-top"
             sizes="100vw"
@@ -62,9 +64,9 @@ export function Hero() {
             transition={{ duration: 1.4, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="mb-8 max-w-full font-serif text-[10vw] leading-[1.05] tracking-tight text-burgundy text-balance sm:text-6xl lg:text-7xl xl:text-8xl"
           >
-            Découvrez le terroir marocain,{" "}
+            {t("title")}{" "}
             <br className="hidden sm:block" />
-            <span className="text-charcoal">raconté par ses coopératives.</span>
+            <span className="text-charcoal">{t("titleAccent")}</span>
           </motion.h1>
 
           <motion.p
@@ -73,8 +75,7 @@ export function Hero() {
             transition={{ duration: 1.4, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="mb-12 max-w-2xl text-lg font-light leading-relaxed text-charcoal/70 lg:text-2xl"
           >
-            Au-delà du produit, une histoire d&apos;origine, d&apos;authenticité et de lien
-            humain direct avec les artisans de notre terre.
+            {t("subtitle")}
           </motion.p>
 
           <motion.div
@@ -87,14 +88,14 @@ export function Hero() {
               href="/produits"
               className="group flex w-full items-center justify-between bg-burgundy px-8 py-5 text-sm uppercase tracking-widest text-cream transition-colors duration-500 hover:bg-charcoal sm:w-auto sm:justify-start"
             >
-              <span className="mr-8">Explorer les produits</span>
+              <span className="mr-8">{t("ctaProducts")}</span>
               <ArrowRight className="h-5 w-5 stroke-1 transition-transform duration-500 ease-out group-hover:translate-x-2" />
             </Link>
             <Link
               href="/cooperatives"
               className="group flex w-full items-center justify-between border border-burgundy/20 bg-transparent px-8 py-5 text-sm uppercase tracking-widest text-burgundy transition-colors duration-500 hover:border-burgundy sm:w-auto sm:justify-start"
             >
-              <span className="mr-8">Découvrir les coopératives</span>
+              <span className="mr-8">{t("ctaCoops")}</span>
               <ArrowRight className="h-5 w-5 stroke-1 transition-transform duration-500 ease-out group-hover:translate-x-2" />
             </Link>
           </motion.div>

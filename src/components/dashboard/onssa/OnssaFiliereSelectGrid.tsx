@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Check } from "lucide-react";
 import { getFiliereIcon } from "@/data/onssa-filiere-icons";
 import type { OnssaFiliere } from "@/data/onssa-filieres";
@@ -18,6 +19,7 @@ export function OnssaFiliereSelectGrid({
   onToggle,
   inBaseCheck,
 }: Props) {
+  const t = useTranslations("onssa.bureau");
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
       {filieres.map((f) => {
@@ -53,7 +55,7 @@ export function OnssaFiliereSelectGrid({
                   inBase ? "text-sage" : "text-charcoal/40"
                 )}
               >
-                {inBase ? "En base ONSSA" : "Hors base"}
+                {inBase ? t("inBaseAria") : t("outOfBase")}
               </span>
             )}
           </button>

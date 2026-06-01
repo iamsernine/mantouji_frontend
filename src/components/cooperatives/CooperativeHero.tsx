@@ -1,9 +1,13 @@
+"use client";
+
 import { Award, Leaf, Recycle } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { ProductImage } from "@/components/ui/product-image";
 import { ZelligePattern } from "@/components/ui/zellige-pattern";
 import type { Cooperative } from "@/types/cooperative";
 
 export function CooperativeHero({ cooperative }: { cooperative: Cooperative }) {
+  const t = useTranslations("cooperatives.hero");
   const bannerSrc = cooperative.bannerUrl || cooperative.logoUrl;
 
   return (
@@ -13,7 +17,7 @@ export function CooperativeHero({ cooperative }: { cooperative: Cooperative }) {
           {bannerSrc ? (
             <ProductImage
               src={bannerSrc}
-              alt={`Bannière ${cooperative.nomCooperative}`}
+              alt={t("bannerAlt", { name: cooperative.nomCooperative })}
               className="object-cover"
               sizes="100vw"
               priority
@@ -37,7 +41,7 @@ export function CooperativeHero({ cooperative }: { cooperative: Cooperative }) {
           <div className="pb-1 text-white">
             <span className="inline-flex items-center gap-1 rounded-full bg-gold/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-charcoal sm:text-xs">
               <Award className="h-3 w-3" />
-              Artisanat marocain
+              {t("badge")}
             </span>
             <h1 className="mt-1 font-serif text-xl font-bold sm:text-2xl md:text-3xl">
               {cooperative.nomCooperative}
@@ -48,9 +52,9 @@ export function CooperativeHero({ cooperative }: { cooperative: Cooperative }) {
 
       <div className="grid grid-cols-3 gap-4 border-t border-charcoal/10 py-6 sm:gap-6 sm:py-8">
         {[
-          { icon: Recycle, label: "Commerce équitable" },
-          { icon: Leaf, label: "Bio" },
-          { icon: Award, label: "Fait main" },
+          { icon: Recycle, label: t("fairTrade") },
+          { icon: Leaf, label: t("bio") },
+          { icon: Award, label: t("handmade") },
         ].map(({ icon: Icon, label }) => (
           <div key={label} className="flex flex-col items-center gap-1 text-center">
             <Icon className="h-5 w-5 text-muted" />

@@ -1,0 +1,48 @@
+{
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Cette page n'existe pas ou a été déplacée.",
+    "home": "Retour à l'accueil"
+  },
+  "about": {
+    "title": "Notre histoire",
+    "p1": "Chez Mantouji, nous croyons en la puissance du terroir marocain et en la valeur des coopératives qui le portent.",
+    "quote": "« Le véritable trésor du Maroc réside dans les mains de ceux qui façonnent ses merveilles. »",
+    "p2": "Chaque produit raconte une histoire de tradition, de savoir-faire et de lien avec la terre.",
+    "statsCoops": "Coopératives",
+    "statsRegions": "Régions",
+    "statsProducts": "Produits"
+  },
+  "certifications": {
+    "title": "Agrément ONSSA par filière",
+    "description": "Sur Mantouji, la conformité sanitaire repose sur l'ONSSA et l'agrément par filière d'activité.",
+    "onssaFallback": "Office National de Sécurité Sanitaire des produits Alimentaires — référence nationale.",
+    "covered": "Filières couvertes",
+    "otherLabels": "Autres labels de confiance",
+    "imageAlt": "Terroir marocain",
+    "explore": "Explorer le catalogue"
+  },
+  "favorites": {
+    "title": "Mes favoris",
+    "description": "Une sélection de vos trésors du terroir marocain.",
+    "emptyTitle": "Aucun produit enregistré",
+    "emptyDescription": "Parcourez le catalogue et ajoutez vos coups de cœur du terroir."
+  },
+  "search": {
+    "placeholder": "Rechercher un produit, une région…",
+    "title": "Recherche",
+    "resultsTitle": "Résultats pour : {query}",
+    "count": "{count} produit(s) trouvé(s)",
+    "emptyTitle": "Aucun résultat",
+    "emptyDescription": "Essayez un autre mot-clé ou explorez le catalogue complet.",
+    "emptyAction": "Voir tout le catalogue"
+  },
+  "compte": {
+    "title": "Mon compte"
+  },
+  "adminHistorique": {
+    "title": "Historique",
+    "description": "L'historique des actions admin sera disponible dans une prochaine version API.",
+    "body": "Les validations de coopératives et modération des avis sont gérées depuis le tableau de bord et les inscriptions en attente."
+  }
+}
