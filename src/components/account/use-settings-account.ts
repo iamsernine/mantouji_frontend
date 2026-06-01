@@ -6,7 +6,8 @@ import { useTopNotification } from "@/components/ui/top-notification";
 import { useAuth } from "@/contexts/auth-context";
 import { refreshSession, resendVerificationEmail, roleFromStored } from "@/lib/auth";
 import { ApiRequestError } from "@/lib/api-client";
-import type { SettingsSectionId } from "@/components/account/settings-nav";
+import type { SettingsMode, SettingsSectionId } from "@/components/account/settings-nav";
+import { getSettingsNavItems } from "@/components/account/settings-nav";
 import {
   changeCurrentUserPassword,
   deleteCurrentUserAccount,
@@ -17,14 +18,15 @@ import {
   type UserAccount,
 } from "@/lib/user-account";
 
-export function useSettingsAccount() {
+export function useSettingsAccount(mode: SettingsMode = "client") {
   const router = useRouter();
   const top = useTopNotification();
   const { user: stored, refreshUser, logout } = useAuth();
 
   const [account, setAccount] = useState<UserAccount | null>(null);
   const [loading, setLoading] = useState(true);
-  const [activeSection, setActiveSection] = useState<SettingsSectionId>("avatar");
+  const firstSection = getSettingsNavItems(mode)[0]?.id ?? "name";
+  const [activeSection, setActiveSection] = useState<SettingsSectionId>(firstSection);
 
   const [nom, setNom] = useState("");
   const [currentPassword, setCurrentPassword] = useState("");

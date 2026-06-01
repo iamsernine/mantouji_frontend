@@ -4,6 +4,7 @@ import {
   Database,
   History,
   LayoutDashboard,
+  Settings,
   type LucideIcon,
 } from "lucide-react";
 
@@ -46,5 +47,11 @@ export const adminNavItems: AdminNavItem[] = [
     label: "Analytique",
     shortLabel: "Stats",
     icon: BarChart3,
+  },
+  {
+    href: "/dashboard/admin/parametres",
+    label: "Mon compte",
+    shortLabel: "Compte",
+    icon: Settings,
   },
 ];

@@ -42,3 +42,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Design / AI scratch (not shipped)
+/.cursor/
+/.stitch/
+/designdraft/
+/_design-ref/
+STITCH_NEW_PAGES_PROMPT.md
+MODEL_CONTEXT.md
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+*.swp
+*~

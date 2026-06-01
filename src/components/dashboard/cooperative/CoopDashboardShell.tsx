@@ -7,6 +7,7 @@ import { DashboardMobileHeader } from "@/components/dashboard/DashboardMobileHea
 import type { AnimatedMobileMenuLink } from "@/components/layout/AnimatedMobileMenu";
 import { CoopNavLinks } from "./CoopNavLinks";
 import { coopNavItems, coopStorefrontHref, coopStorefrontNavItem } from "./coop-nav";
+import { DashboardSidebarFooter } from "@/components/dashboard/DashboardSidebarFooter";
 import { useCoopDashboard } from "@/contexts/coop-dashboard-context";
 import { fetchCoopUnreadNotificationsCount } from "@/lib/coop-notifications-api";
 import { usePathname } from "next/navigation";
@@ -58,14 +59,10 @@ export function CoopDashboardShell({ children }: { children: React.ReactNode }) 
         <div className="flex-1 overflow-y-auto px-3 py-4">
           <CoopNavLinks />
         </div>
-        <div className="border-t border-charcoal/10 px-5 py-4">
-          <Link
-            href="/"
-            className="text-sm text-charcoal/60 underline-offset-2 hover:text-burgundy hover:underline"
-          >
-            Retour au site public
-          </Link>
-        </div>
+        <DashboardSidebarFooter
+          accountHref="/dashboard/cooperative/parametres"
+          accountLabel="Compte de connexion"
+        />
       </aside>
 
       <DashboardMobileHeader

@@ -7,6 +7,7 @@ import { DashboardMobileHeader } from "@/components/dashboard/DashboardMobileHea
 import type { AnimatedMobileMenuLink } from "@/components/layout/AnimatedMobileMenu";
 import { AdminNavLinks } from "./AdminNavLinks";
 import { adminNavItems } from "./admin-nav";
+import { DashboardSidebarFooter } from "@/components/dashboard/DashboardSidebarFooter";
 import { listPendingCooperatives } from "@/lib/api";
 import { usePathname } from "next/navigation";
 
@@ -52,14 +53,10 @@ export function AdminDashboardShell({ children }: { children: React.ReactNode })
         <div className="flex-1 overflow-y-auto px-3 py-4">
           <AdminNavLinks />
         </div>
-        <div className="border-t border-charcoal/10 px-5 py-4">
-          <Link
-            href="/"
-            className="text-sm text-charcoal/60 underline-offset-2 hover:text-burgundy hover:underline"
-          >
-            Retour au site public
-          </Link>
-        </div>
+        <DashboardSidebarFooter
+          accountHref="/dashboard/admin/parametres"
+          accountLabel="Mon compte administrateur"
+        />
       </aside>
 
       <DashboardMobileHeader

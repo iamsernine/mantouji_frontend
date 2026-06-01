@@ -16,7 +16,7 @@ export default function CompteParametresPage() {
     if (!ready || !user) return;
     const role = roleFromStored(user.role);
     if (role === "COOPERATIVE") router.replace("/dashboard/cooperative/parametres");
-    if (role === "ADMIN") router.replace("/dashboard/admin");
+    if (role === "ADMIN") router.replace("/dashboard/admin/parametres");
   }, [ready, user, router]);
 
   if (!ready) {

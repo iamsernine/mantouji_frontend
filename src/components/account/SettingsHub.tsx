@@ -5,12 +5,15 @@ import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { SettingsSectionContent } from "@/components/account/SettingsSectionContent";
 import { AccountMenuGroup, AccountMenuRow } from "@/components/account/AccountMenuRow";
+import { LogOut } from "lucide-react";
 import {
   getSettingsNavItems,
   settingsSectionTitle,
+  type SettingsMode,
   type SettingsSectionId,
 } from "@/components/account/settings-nav";
 import { useSettingsAccount } from "@/components/account/use-settings-account";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type MobileView = "list" | "section";
@@ -24,9 +27,9 @@ export function SettingsHub({
   backHref: string;
   backLabel?: string;
   className?: string;
-  mode?: "client" | "cooperative";
+  mode?: SettingsMode;
 }) {
-  const s = useSettingsAccount();
+  const s = useSettingsAccount(mode);
   const navItems = getSettingsNavItems(mode);
   const [mobileView, setMobileView] = useState<MobileView>("list");
 
@@ -51,12 +54,18 @@ export function SettingsHub({
           {backLabel}
         </Link>
         <h1 className="mt-2 font-serif text-2xl text-burgundy lg:mt-0 lg:text-3xl">
-          {mode === "cooperative" ? "Compte de connexion" : "Paramètres"}
+          {mode === "cooperative"
+            ? "Compte de connexion"
+            : mode === "admin"
+              ? "Mon compte administrateur"
+              : "Paramètres"}
         </h1>
         <p className="mt-1 text-sm text-charcoal/60">
           {mode === "cooperative"
             ? "Identifiants du responsable — non affichés sur la vitrine publique. Modifiez la coopérative depuis « Ma coopérative »."
-            : "Compte, sécurité et confidentialité."}
+            : mode === "admin"
+              ? "Identifiants de connexion à l’espace d’administration Mantouji."
+              : "Compte, sécurité et confidentialité."}
         </p>
       </div>
 
@@ -72,6 +81,14 @@ export function SettingsHub({
                 onClick={() => openSection(item.id)}
               />
             ))}
+            {mode !== "client" ? (
+              <AccountMenuRow
+                icon={LogOut}
+                label="Déconnexion"
+                danger
+                onClick={s.handleLogout}
+              />
+            ) : null}
           </AccountMenuGroup>
         ) : (
           <div className="space-y-4">
@@ -98,6 +115,23 @@ export function SettingsHub({
         {navItems.map((item) => (
           <SettingsSectionContent key={item.id} section={item.id} s={s} mode={mode} />
         ))}
+        {mode !== "client" ? (
+          <div className="rounded-2xl border border-charcoal/10 bg-white p-5">
+            <p className="text-sm font-medium text-charcoal">Session</p>
+            <p className="mt-1 text-sm text-charcoal/60">
+              Fermer votre session sur cet appareil.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              className="mt-4 border-charcoal/15 text-burgundy hover:bg-burgundy/5"
+              onClick={s.handleLogout}
+            >
+              <LogOut className="mr-2 h-4 w-4" />
+              Déconnexion
+            </Button>
+          </div>
+        ) : null}
       </div>
 
       {s.error ? <p className="mt-4 text-sm text-burgundy">{s.error}</p> : null}

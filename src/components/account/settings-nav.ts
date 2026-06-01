@@ -31,11 +31,26 @@ export const coopLoginSettingsNavItems: SettingsNavItem[] = [
   { id: "delete-account", label: "Supprimer le compte", icon: Trash2 },
 ];
 
-export function getSettingsNavItems(mode: "client" | "cooperative") {
-  return mode === "cooperative" ? coopLoginSettingsNavItems : settingsNavItems;
+/** Platform admin account */
+export const adminSettingsNavItems: SettingsNavItem[] = [
+  { id: "avatar", label: "Photo de profil", icon: UserCircle },
+  { id: "name", label: "Nom", icon: User },
+  { id: "email", label: "Email", icon: Mail },
+  { id: "password", label: "Mot de passe", icon: KeyRound },
+];
+
+export type SettingsMode = "client" | "cooperative" | "admin";
+
+export function getSettingsNavItems(mode: SettingsMode) {
+  if (mode === "cooperative") return coopLoginSettingsNavItems;
+  if (mode === "admin") return adminSettingsNavItems;
+  return settingsNavItems;
 }
 
-export function settingsSectionTitle(id: SettingsSectionId, mode: "client" | "cooperative" = "client"): string {
+export function settingsSectionTitle(
+  id: SettingsSectionId,
+  mode: SettingsMode = "client"
+): string {
   const items = getSettingsNavItems(mode);
   return items.find((i) => i.id === id)?.label ?? "Paramètres";
 }

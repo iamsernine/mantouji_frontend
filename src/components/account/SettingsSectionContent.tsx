@@ -1,7 +1,7 @@
 "use client";
 
 import { ImagePlus, Trash2 } from "lucide-react";
-import type { SettingsSectionId } from "@/components/account/settings-nav";
+import type { SettingsMode, SettingsSectionId } from "@/components/account/settings-nav";
 import type { SettingsAccountState } from "@/components/account/use-settings-account";
 import { UserAvatarDisplay } from "@/components/account/UserAvatarDisplay";
 import { DashboardSection } from "@/components/dashboard/DashboardSection";
@@ -19,7 +19,7 @@ export function SettingsSectionContent({
   section: SettingsSectionId;
   s: SettingsAccountState;
   bare?: boolean;
-  mode?: "client" | "cooperative";
+  mode?: SettingsMode;
 }) {
   if (section === "avatar" && mode === "cooperative") return null;
 
@@ -75,10 +75,16 @@ export function SettingsSectionContent({
 
     case "name":
       return wrap(
-        mode === "cooperative" ? "Nom du contact" : "Nom complet",
+        mode === "cooperative"
+          ? "Nom du contact"
+          : mode === "admin"
+            ? "Nom"
+            : "Nom complet",
         mode === "cooperative"
           ? "Personne responsable du compte — non affiché sur la vitrine."
-          : undefined,
+          : mode === "admin"
+            ? "Nom affiché sur votre compte administrateur."
+            : undefined,
         <form onSubmit={(e) => void s.handleSaveName(e)} className="max-w-md space-y-4">
           <Input value={s.nom} onChange={(e) => s.setNom(e.target.value)} required maxLength={100} />
           <Button type="submit" disabled={s.busy}>
@@ -90,7 +96,9 @@ export function SettingsSectionContent({
     case "email":
       return wrap(
         mode === "cooperative" ? "Email de connexion" : "Email",
-        "Votre adresse ne peut pas être modifiée ici.",
+        mode === "admin"
+          ? "Adresse utilisée pour vous connecter à l’administration."
+          : "Votre adresse ne peut pas être modifiée ici.",
         <>
           <p className="font-mono text-sm text-charcoal">{s.displayEmail}</p>
           {s.stored && !s.stored.isVerified ? (
